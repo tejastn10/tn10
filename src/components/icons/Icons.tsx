@@ -22,6 +22,7 @@ import {
 	RxCode,
 	RxCodesandboxLogo,
 	RxCopy,
+	RxEnvelopeClosed,
 	RxFile,
 	RxGear,
 	RxGithubLogo,
@@ -142,6 +143,7 @@ const Icons = {
 	work: (props?: IconProps) => <RiBriefcase4Line {...props} />,
 	github: (props?: IconProps) => <RxGithubLogo {...props} />,
 	X: (props?: IconProps) => <RiTwitterXLine {...props} />,
+	email: (props?: IconProps) => <RxEnvelopeClosed {...props} />,
 	linkedin: (props?: IconProps) => <RxLinkedinLogo {...props} />,
 
 	// * Home Page

@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/Avatar";
 import { PixelAvatar } from "@/components/ui/PixelAvatar";
 import { BLUR_FADE_DELAY } from "@/constants/ui";
 import { PROJECT_SLICE_NUMBER } from "@/constants/values";
+import { ContactPostcard } from "@/containers/ContactPostcard";
 import { CourseCard } from "@/containers/CourseCard";
 import { GitHubContributions } from "@/containers/GithubContributions";
 import { TechStack } from "@/containers/TechStack";
@@ -202,25 +203,7 @@ const Home: FC = () => {
 							<div className="space-y-4">
 								<SectionLabel label="Contact" />
 								<h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Get in touch</h2>
-								<p className="text-muted-foreground md:text-base leading-relaxed">
-									X is the fastest way to reach me. Feel free to send a message{" "}
-									<Link
-										target="_blank"
-										rel="noopener noreferrer"
-										href={DATA.contact.social.X.url}
-										className="font-semibold text-foreground underline-slide"
-									>
-										on X
-									</Link>
-									, and I'll respond as soon as possible. Prefer email? Reach out{" "}
-									<Link
-										href={`mailto:${DATA.contact.email}`}
-										className="font-semibold text-foreground underline-slide"
-									>
-										via email
-									</Link>{" "}
-									instead.
-								</p>
+								<ContactPostcard />
 							</div>
 						</BlurFade>
 					</div>
