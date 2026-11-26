@@ -355,8 +355,8 @@ const logos: Record<TECH, (props?: IconProps) => JSX.Element> = {
 	CSP: Icons.csp,
 };
 
-const getLogo = (language: keyof typeof logos): React.ElementType => {
-	return logos[language] || null;
-};
+// ? Accepts any name (project technologies are free-form strings) and falls back to a generic
+// ? icon, so callers can render <Icon /> without casting or null checks
+const getLogo = (name: TECH | string): React.ElementType => logos[name as TECH] ?? Icons.code;
 
 export { getLogo, Icons };

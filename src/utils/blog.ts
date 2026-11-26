@@ -1,5 +1,8 @@
 import { WORDS_PER_MINUTE } from "@/constants/blog";
 import type { Post } from "@/data/blog";
+import { DATA } from "@/data/resume";
+
+type PostKind = "article" | "note" | "paper";
 
 const calculateReadingTime = (html: string): number => {
 	const text = html.replace(/<[^>]*>/g, ""); // Strip HTML tags
@@ -12,4 +15,64 @@ const sortBlogPosts = (a: Post, b: Post): number => {
 	return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
 };
 
-export { calculateReadingTime, sortBlogPosts };
+// ? Notes live under blog/notes/, papers under blog/papers/, everything else is an article
+const getPostKind = (slug: string): PostKind => {
+	if (slug.startsWith("papers/")) return "paper";
+	if (slug.startsWith("notes/")) return "note";
+	return "article";
+};
+
+const isNoteOrPaper = (slug: string): boolean => getPostKind(slug) !== "article";
+
+// ? Articles are numbered by file name (blog/40.mdx is issue 40)
+const getIssueNumber = (slug: string): string | undefined =>
+	/^\d+$/.test(slug) ? slug.padStart(2, "0") : undefined;
+
+const formatPart = (part?: number): string | undefined =>
+	part ? `Part ${String(part).padStart(2, "0")}` : undefined;
+
+// ? Frontmatter uses a YAML block scalar for `description`, which keeps its line breaks
+const getPostDescription = ({ metadata }: Pick<Post, "metadata">): string | undefined =>
+	(metadata.description ?? metadata.summary)?.replace(/\s+/g, " ").trim();
+
+const getPostImage = (post: Post): string =>
+	post.metadata.image
+		? `${DATA.url}${post.metadata.image}`
+		: `${DATA.url}/og?title=${encodeURIComponent(post.metadata.title)}`;
+
+// ? What a post card needs. Client list sections get this instead of a Post, so the rendered
+// ? HTML of every article isn't serialized into the page
+type PostSummary = Pick<Post, "slug"> &
+	Pick<
+		Post["metadata"],
+		"title" | "publishedAt" | "about" | "author" | "readingStatus" | "part"
+	> & {
+		description: string;
+		readingTime: number;
+	};
+
+const toPostSummary = ({ slug, source, metadata }: Post): PostSummary => ({
+	slug,
+	title: metadata.title,
+	publishedAt: metadata.publishedAt,
+	about: metadata.about,
+	author: metadata.author,
+	readingStatus: metadata.readingStatus,
+	part: metadata.part,
+	description: getPostDescription({ metadata }) ?? "",
+	readingTime: calculateReadingTime(source),
+});
+
+export {
+	calculateReadingTime,
+	formatPart,
+	getIssueNumber,
+	getPostDescription,
+	getPostImage,
+	getPostKind,
+	isNoteOrPaper,
+	type PostKind,
+	type PostSummary,
+	sortBlogPosts,
+	toPostSummary,
+};

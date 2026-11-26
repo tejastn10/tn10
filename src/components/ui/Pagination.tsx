@@ -1,4 +1,4 @@
-import { type ComponentProps, forwardRef } from "react";
+import { type ComponentProps, forwardRef, type MouseEvent } from "react";
 
 import { type ButtonProps, buttonVariants } from "@/components/ui/Button";
 
@@ -17,7 +17,11 @@ Pagination.displayName = "Pagination";
 
 const PaginationContent = forwardRef<HTMLUListElement, ComponentProps<"ul">>(
 	({ className, ...props }, ref) => (
-		<ul ref={ref} className={cx("flex flex-row items-center gap-1", className)} {...props} />
+		<ul
+			ref={ref}
+			className={cx("flex flex-row flex-wrap items-center justify-center gap-1", className)}
+			{...props}
+		/>
 	)
 );
 PaginationContent.displayName = "PaginationContent";
@@ -55,7 +59,7 @@ const PaginationPrevious = ({ className, ...props }: ComponentProps<typeof Pagin
 		{...props}
 	>
 		<Icons.chevron className="h-4 w-4 rotate-180" />
-		<span>Previous</span>
+		<span className="hidden sm:inline">Previous</span>
 	</PaginationLink>
 );
 PaginationPrevious.displayName = "PaginationPrevious";
@@ -67,7 +71,7 @@ const PaginationNext = ({ className, ...props }: ComponentProps<typeof Paginatio
 		className={cx("gap-1 pr-2.5", className)}
 		{...props}
 	>
-		<span>Next</span>
+		<span className="hidden sm:inline">Next</span>
 		<Icons.chevron className="h-4 w-4" />
 	</PaginationLink>
 );
@@ -85,9 +89,50 @@ const PaginationEllipsis = ({ className, ...props }: ComponentProps<"span">) => 
 );
 PaginationEllipsis.displayName = "PaginationEllipsis";
 
+type PaginationControlsProps = {
+	page: number;
+	totalPages: number;
+	onPageChange: (page: number) => void;
+	className?: string;
+};
+
+// ? Previous / page numbers / next, wired to a page number (see usePagedSearch)
+const PaginationControls = ({
+	page,
+	totalPages,
+	onPageChange,
+	className = "mt-6",
+}: PaginationControlsProps) => {
+	const go = (next: number) => (e: MouseEvent<HTMLAnchorElement>) => {
+		e.preventDefault();
+		onPageChange(next);
+	};
+
+	return (
+		<Pagination className={className}>
+			<PaginationContent>
+				<PaginationItem>
+					<PaginationPrevious href="#" onClick={go(page - 1)} />
+				</PaginationItem>
+				{Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumber) => (
+					<PaginationItem key={pageNumber}>
+						<PaginationLink href="#" isActive={page === pageNumber} onClick={go(pageNumber)}>
+							{pageNumber}
+						</PaginationLink>
+					</PaginationItem>
+				))}
+				<PaginationItem>
+					<PaginationNext href="#" onClick={go(page + 1)} />
+				</PaginationItem>
+			</PaginationContent>
+		</Pagination>
+	);
+};
+
 export {
 	Pagination,
 	PaginationContent,
+	PaginationControls,
 	PaginationEllipsis,
 	PaginationItem,
 	PaginationLink,

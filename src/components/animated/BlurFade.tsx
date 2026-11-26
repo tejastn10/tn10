@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, useInView, type Variants } from "motion/react";
+import { AnimatePresence, type UseInViewOptions, useInView, type Variants } from "motion/react";
 import { type FC, type ReactNode, useRef } from "react";
 
 import { MotionDiv } from "../motion";
@@ -11,7 +11,7 @@ type BlurFadeProps = {
 	yOffset?: number;
 	inView?: boolean;
 	duration?: number;
-	inViewMargin?: string;
+	inViewMargin?: UseInViewOptions["margin"];
 	variant?: Variants;
 	className?: string;
 	children: ReactNode;
@@ -30,10 +30,7 @@ const BlurFade: FC<BlurFadeProps> = ({
 }) => {
 	const ref = useRef<HTMLDivElement | null>(null);
 
-	const inViewResult = useInView(ref as React.RefObject<Element>, {
-		once: true,
-		margin: inViewMargin as any,
-	});
+	const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
 	const isInView = !inView || inViewResult;
 
 	const defaultVariants: Variants = {

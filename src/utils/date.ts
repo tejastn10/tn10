@@ -44,10 +44,59 @@ const formatDate = (date: string, onlyDate?: boolean): string => {
 	}
 };
 
+type ShortDateOptions = {
+	day?: boolean;
+	weekday?: boolean;
+};
+
+// ? "Oct 2026", "Oct 16, 2026" or "Fri, Oct 16, 2026"
+const formatShortDate = (
+	date: string,
+	{ day = true, weekday = false }: ShortDateOptions = {}
+): string =>
+	new Intl.DateTimeFormat("en-US", {
+		year: "numeric",
+		month: "short",
+		...(day && { day: "numeric" }),
+		...(weekday && { weekday: "short" }),
+	}).format(new Date(date));
+
+const MONTHS = [
+	"january",
+	"february",
+	"march",
+	"april",
+	"may",
+	"june",
+	"july",
+	"august",
+	"september",
+	"october",
+	"november",
+	"december",
+];
+
+// ? "May 2025" → months since year 0; "Present" (or anything unparseable) → `now`
+const toMonthIndex = (label: string, now: Date): number => {
+	const [month, year] = label.trim().toLowerCase().split(/\s+/);
+	const m = MONTHS.indexOf(month);
+	const y = Number(year);
+	if (m === -1 || Number.isNaN(y)) return now.getFullYear() * 12 + now.getMonth();
+	return y * 12 + m;
+};
+
+// ? "May 2025" → "Present" becomes "1y 7m"; counts both end months, like a CV does
+const formatDuration = (start: string, end: string, now: Date = new Date()): string => {
+	const months = Math.max(1, toMonthIndex(end, now) - toMonthIndex(start, now) + 1);
+	const years = Math.floor(months / 12);
+	const rest = months % 12;
+	return [years && `${years}y`, rest && `${rest}m`].filter(Boolean).join(" ");
+};
+
 const getCurrentYear = (): number => {
 	const currentDate = new Date();
 	const currentYear = currentDate.getFullYear();
 	return currentYear;
 };
 
-export { formatDate, getCurrentYear };
+export { formatDate, formatDuration, formatShortDate, getCurrentYear };

@@ -61,10 +61,6 @@
 		from { transform: translateY(0); }
 		to { transform: translateY(calc(-100% - var(--gap))); }
 	}
-	@keyframes growUnderline {
-		0% { width: 0; }
-		100% { width: 100%; }
-	}
 	@keyframes glow {
 		0%, 100% {
 			opacity: 0.7;
@@ -73,26 +69,6 @@
 		50% {
 			opacity: 1;
 			text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
-		}
-	}
-	@keyframes glowMore {
-		0%, 100% {
-			opacity: 0.4;
-			text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
-		}
-		50% {
-			opacity: 1;
-			text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
-		}
-	}
-	@keyframes glowIcon {
-		0%, 100% {
-			opacity: 0.7;
-			filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
-		}
-		50% {
-			opacity: 1;
-			filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
 		}
 	}
 }
@@ -446,19 +422,13 @@ article strong {
 }
 
 /* ─── Animation utilities ─────────────────────────────────────── */
-.animate-grow {
-	animation: growUnderline 0.5s ease-out forwards;
+@utility animate-caret {
+	opacity: 1;
+	animation: boot-blink 1s steps(1) infinite;
 }
 
 .animate-glow {
 	animation: glow 1.5s infinite ease-in-out;
 }
 
-.animate-glow-more {
-	animation: glowMore 1.5s infinite ease-in-out;
-}
-
-.animate-glow-icon {
-	animation: glowIcon 1.5s infinite ease-in-out;
-}
 

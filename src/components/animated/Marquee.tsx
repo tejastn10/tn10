@@ -37,6 +37,8 @@ const Marquee: FC<MarqueeProps> = ({
 				.map((_, i) => (
 					<div
 						key={`marquee-${i}-${typeof children === "string" ? children : ""}`}
+						// The copies only exist to make the loop seamless; read the list once
+						aria-hidden={i > 0 || undefined}
 						className={cx("flex shrink-0 justify-around [gap:var(--gap)]", {
 							"animate-marquee flex-row": !vertical,
 							"animate-marquee-vertical flex-col": vertical,

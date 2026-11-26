@@ -2,13 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
+import type { ReadingStatus } from "@/constants/book";
 import { getMDXFiles, markdownToHTML } from "./blog";
 
 type BookMetadata = {
 	title: string;
 	author: string;
 	category: string;
-	readingStatus: "reading" | "completed" | "to-read";
+	readingStatus: ReadingStatus;
 	description: string;
 	publishedDate?: string;
 	finishedOn?: string; // Date when the book was completed
