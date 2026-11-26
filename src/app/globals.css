@@ -4,10 +4,15 @@
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
+/* Touch screens have no hover: show hover-only affordances (Read →, Use →) by default */
+@custom-variant touch (@media (hover: none));
 
 @theme {
-	--font-sans: var(--font-geist-pixel-square), "Geist Pixel Square", monospace;
-	--font-mono: var(--font-geist-pixel-square), "Geist Pixel Square", monospace;
+	/* Emoji fallback, last so it never replaces a text glyph; without it some browsers draw a
+	   missing-glyph box for emoji because nothing in the pixel/monospace stack has them */
+	--font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-sans: var(--font-geist-pixel-square), "Geist Pixel Square", monospace, var(--font-emoji);
+	--font-mono: var(--font-geist-pixel-square), "Geist Pixel Square", monospace, var(--font-emoji);
 
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));
@@ -164,7 +169,7 @@
 @layer base {
 	* {
 		@apply border-border;
-		font-family: var(--font-geist-pixel-square), "Geist Pixel Square", monospace;
+		font-family: var(--font-geist-pixel-square), "Geist Pixel Square", monospace, var(--font-emoji);
 	}
 	body {
 		@apply bg-background text-foreground;
@@ -174,6 +179,7 @@
 * {
 	line-height: 1.2;
 }
+
 
 
 h1 {
@@ -192,6 +198,7 @@ pre {
 
 /* ─── Block code ──────────────────────────────────────────────── */
 pre {
+	position: relative;
 	overflow-x: auto;
 	padding: 1.25rem;
 	background: hsl(var(--muted));
@@ -199,6 +206,30 @@ pre {
 	line-height: 1.7;
 	border: 1px solid hsl(var(--border));
 	tab-size: 2;
+}
+
+/* Emoji wrapped by rehypeEmoji / EmojiText: colour emoji fonts only */
+.emoji {
+	font-family: var(--font-emoji);
+	font-variant-emoji: emoji;
+	font-style: normal;
+}
+
+/* Fixed-width cells (see rehypeCodeGrid) so columns line up in the pixel font:
+   x-c one character, x-w one wide glyph, x-s a run of --n spaces */
+pre :is(x-c, x-w, x-s) {
+	display: inline-block;
+	width: 0.62em;
+	text-align: center;
+}
+
+pre x-w {
+	width: 1.24em;
+}
+
+pre x-s {
+	width: calc(var(--n) * 0.62em);
+	white-space: pre;
 }
 
 pre > code {
@@ -220,6 +251,33 @@ pre > code {
 	border-radius: 0;
 }
 
+/* Typography plugin wraps inline code in literal backticks */
+article :not(pre) > code::before,
+article :not(pre) > code::after {
+	content: none;
+}
+
+/* ─── Shiki dual theme ────────────────────────────────────────── */
+pre.shiki {
+	background: hsl(var(--muted)) !important;
+}
+
+.dark .shiki,
+.dark .shiki span {
+	color: var(--shiki-dark) !important;
+}
+
+pre[data-language]::before {
+	content: attr(data-language);
+	position: absolute;
+	top: 0.5rem;
+	right: 3.75rem;
+	font-size: 0.65rem;
+	letter-spacing: 0.05em;
+	color: hsl(var(--muted-foreground));
+	padding: 0.15rem 0;
+}
+
 * {
 	user-select: none;
 }
@@ -228,15 +286,50 @@ article * {
 	user-select: text;
 }
 
-article em,
-article em * {
+/* The italic intro paragraph (`_..._` on its own); inline emphasis stays normal size */
+article p.lede,
+article p.lede * {
 	color: hsl(var(--muted-foreground));
 	font-size: 0.8rem;
 }
 
+
 article img,
 article video {
 	filter: grayscale(1);
+}
+
+article figure {
+	margin: 2rem 0;
+}
+
+article figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.75rem;
+	color: hsl(var(--muted-foreground));
+	text-align: center;
+}
+
+/* ─── Heading anchors ─────────────────────────────────────────── */
+article :is(h2, h3, h4) {
+	scroll-margin-top: 5rem;
+}
+
+article .heading-anchor {
+	margin-left: 0.5rem;
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+article .heading-anchor::after {
+	content: "#";
+	color: hsl(var(--muted-foreground));
+}
+
+article :is(h2, h3, h4):hover .heading-anchor,
+article .heading-anchor:focus-visible {
+	opacity: 1;
 }
 
 /* ─── Prose / article design overrides ───────────────────────── */
@@ -288,6 +381,16 @@ article table {
 	border-collapse: collapse;
 	width: 100%;
 	font-size: 0.8rem;
+}
+
+/* rehypeArticle wraps each table: a wide one scrolls sideways on its own instead of the page */
+article .table-scroll {
+	overflow-x: auto;
+	margin: 1.5em 0;
+}
+
+article .table-scroll table {
+	margin: 0;
 }
 
 article th,
@@ -343,10 +446,6 @@ article strong {
 .copy-btn:hover {
 	color: hsl(var(--foreground));
 	border-color: hsl(var(--foreground) / 0.4);
-}
-
-* {
-	font-variant-emoji: text;
 }
 
 /* ─── Section label style ─────────────────────────────────────── */

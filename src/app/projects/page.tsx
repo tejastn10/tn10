@@ -26,15 +26,17 @@ const ProjectsPage = (): JSX.Element => {
 	const ProjectBentoCards: BentoCardProps[] = featuredProjects
 		.slice(0, PROJECT_SLICE_NUMBER)
 		.map((project, index) => ({
+			variant: "project",
 			name: project.title,
 			className:
 				index % 4 === 0 || index % 4 === 3
 					? "col-span-3 lg:col-span-2"
 					: "col-span-3 lg:col-span-1",
-			Icon: getLogo(project.technologies[0] as any),
+			Icon: getLogo(project.technologies[0]),
+			meta: project.purpose,
 			description: project.description,
 			href: project.links[0].href,
-			cta: "View Project",
+			cta: "Open",
 		}));
 
 	// Featured projects that are not displayed in the Bento Grid

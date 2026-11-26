@@ -1,14 +1,13 @@
 import type { JSX } from "react";
-import { BentoCard, type BentoCardProps, BentoGrid } from "@/components/animated/BentoGrid";
 import { BlurFade } from "@/components/animated/BlurFade";
 import { BoxReveal } from "@/components/animated/BoxReveal";
 
-import { getLogo } from "@/components/icons/Icons";
 import { BLUR_FADE_DELAY, BOX_REVEAL_DURATION } from "@/constants/ui";
 
 import { POST_SLICE_NUMBER } from "@/constants/values";
+import { NoteCard } from "@/containers/NoteCard";
 import { getBlogPosts } from "@/data/blog";
-import { formatDate } from "@/utils/date";
+import { isNoteOrPaper, sortBlogPosts, toPostSummary } from "@/utils/blog";
 import { NotesRemainingSection } from "./remaining-section";
 
 export const metadata = {
@@ -17,28 +16,13 @@ export const metadata = {
 		"Working notes on technical books and research papers I'm reading — O'Reilly-style deep dives and paper summaries, updated as I go.",
 };
 
-const isNoteOrPaper = (slug: string): boolean =>
-	slug.startsWith("notes/") || slug.startsWith("papers/");
-
 const NotesAndPapersPage = async (): Promise<JSX.Element> => {
-	const allPosts = await getBlogPosts();
-	const posts = allPosts
+	const posts = (await getBlogPosts())
 		.filter((post) => isNoteOrPaper(post.slug))
-		.sort(
-			(a, b) =>
-				new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime()
-		);
+		.sort(sortBlogPosts)
+		.map(toPostSummary);
 
-	const featuredPosts: BentoCardProps[] = posts.slice(0, POST_SLICE_NUMBER).map((post, index) => ({
-		name: post.slug.startsWith("papers/") ? "Paper" : "Note",
-		className:
-			index % 4 === 0 || index % 4 === 3 ? "col-span-3 lg:col-span-2" : "col-span-3 lg:col-span-1",
-		Icon: getLogo(post.metadata.about),
-		description: post.metadata.title,
-		subDescription: formatDate(post.metadata.publishedAt, true),
-		href: `/blog/${post.slug}`,
-		cta: "Read",
-	}));
+	const featuredPosts = posts.slice(0, POST_SLICE_NUMBER);
 
 	const remainingPosts = posts.slice(POST_SLICE_NUMBER);
 
@@ -60,11 +44,11 @@ const NotesAndPapersPage = async (): Promise<JSX.Element> => {
 
 			{featuredPosts.length > 0 ? (
 				<BlurFade delay={BLUR_FADE_DELAY * 4}>
-					<BentoGrid className="auto-rows-[14rem]">
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
 						{featuredPosts.map((post) => (
-							<BentoCard key={post.description} {...post} />
+							<NoteCard key={post.slug} {...post} />
 						))}
-					</BentoGrid>
+					</div>
 				</BlurFade>
 			) : (
 				<BlurFade delay={BLUR_FADE_DELAY * 4}>
@@ -74,7 +58,7 @@ const NotesAndPapersPage = async (): Promise<JSX.Element> => {
 				</BlurFade>
 			)}
 
-			<NotesRemainingSection remaining={remainingPosts} />
+			{remainingPosts.length > 0 && <NotesRemainingSection remaining={remainingPosts} />}
 		</section>
 	);
 };

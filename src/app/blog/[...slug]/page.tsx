@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { type JSX, Suspense } from "react";
+import type { JSX } from "react";
 
 import { BlurFade } from "@/components/animated/BlurFade";
-import { BoxReveal } from "@/components/animated/BoxReveal";
 import { ScrollProgress } from "@/components/animated/ScrollProgress";
 
-import { getLogo, Icons } from "@/components/icons/Icons";
+import { getLogo } from "@/components/icons/Icons";
 import { ArticleContent } from "@/components/ui/ArticleContent";
-import { BLUR_FADE_DELAY, BOX_REVEAL_DURATION } from "@/constants/ui";
+import { TableOfContents } from "@/components/ui/TableOfContents";
+import { BLUR_FADE_DELAY } from "@/constants/ui";
+import { PostHeader } from "@/containers/PostHeader";
 import { getBlogPosts, getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
-import { calculateReadingTime } from "@/utils/blog";
+import {
+	calculateReadingTime,
+	getIssueNumber,
+	getPostDescription,
+	getPostImage,
+	getPostKind,
+} from "@/utils/blog";
 import { formatDate } from "@/utils/date";
 
 type BlogProps = {
@@ -35,21 +42,33 @@ export const generateMetadata = async ({ params }: BlogProps): Promise<Metadata 
 		return undefined;
 	}
 
-	const { title, publishedAt: publishedTime, summary: description, image } = post.metadata;
-	const ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/og?title=${title}`;
+	const { title, publishedAt: publishedTime, about } = post.metadata;
+	const description = getPostDescription(post);
+	const modifiedTime = post.metadata.updatedAt ?? publishedTime;
+	const url = `/blog/${post.slug}`;
+	const ogImage = getPostImage(post);
 
 	return {
 		title,
 		description,
+		authors: [{ name: DATA.name, url: DATA.url }],
+		keywords: about ? [about] : undefined,
+		alternates: { canonical: url },
 		openGraph: {
 			title,
 			description,
 			type: "article",
 			publishedTime,
-			url: `${DATA.url}/blog/${post.slug}`,
+			modifiedTime,
+			authors: [DATA.url],
+			tags: about ? [about] : undefined,
+			url,
+			siteName: DATA.name,
+			locale: "en_US",
 			images: [
 				{
 					url: ogImage,
+					alt: title,
 				},
 			],
 		},
@@ -72,8 +91,26 @@ const Blog = async ({ params }: BlogProps): Promise<JSX.Element> => {
 
 	const Icon = getLogo(post.metadata.about);
 
-	const formattedDate = formatDate(post.metadata.publishedAt);
+	const formattedDate = formatDate(post.metadata.publishedAt, true);
 	const readingTime = calculateReadingTime(post.source);
+	const postUrl = `${DATA.url}/blog/${post.slug}`;
+	const jsonLd = {
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: post.metadata.title,
+		datePublished: post.metadata.publishedAt,
+		dateModified: post.metadata.updatedAt ?? post.metadata.publishedAt,
+		description: getPostDescription(post),
+		image: getPostImage(post),
+		url: postUrl,
+		mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+		keywords: post.metadata.about,
+		author: {
+			"@type": "Person",
+			name: DATA.name,
+			url: DATA.url,
+		},
+	};
 
 	return (
 		<section className="relative pb-16">
@@ -84,54 +121,29 @@ const Blog = async ({ params }: BlogProps): Promise<JSX.Element> => {
 				suppressHydrationWarning
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: Safe JSON-LD structured data
 				dangerouslySetInnerHTML={{
-					__html: JSON.stringify({
-						"@context": "https://schema.org",
-						"@type": "BlogPosting",
-						headline: post.metadata.title,
-						datePublished: post.metadata.publishedAt,
-						dateModified: post.metadata.publishedAt,
-						description: post.metadata.description,
-						image: post.metadata.image
-							? `${DATA.url}${post.metadata.image}`
-							: `${DATA.url}/og?title=${post.metadata.title}`,
-						url: `${DATA.url}/blog/${post.slug}`,
-						author: {
-							"@type": "Person",
-							name: DATA.name,
-						},
-					}),
+					// ? Escape "<" so a title containing "</script>" can't break out of the tag
+					__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
 				}}
 			/>
 
-			<BlurFade delay={BLUR_FADE_DELAY} className="flex items-start gap-4">
-				<div className="size-10 shrink-0 border border-border flex items-center justify-center mt-1">
-					<Icon className="size-5 text-muted-foreground" />
-				</div>
-				<BoxReveal duration={BOX_REVEAL_DURATION}>
-					<h1 className="title font-bold text-4xl tracking-tighter max-w-[650px]">
-						{post.metadata.title}
-					</h1>
-				</BoxReveal>
-			</BlurFade>
+			<PostHeader
+				kind={getPostKind(post.slug)}
+				title={post.metadata.title}
+				Icon={Icon}
+				date={formattedDate}
+				readingTime={readingTime}
+				about={post.metadata.about}
+				issue={getIssueNumber(post.slug)}
+				author={post.metadata.author ?? DATA.name}
+				readingStatus={post.metadata.readingStatus}
+				part={post.metadata.part}
+			/>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 2}>
-				<hr className="border-border mt-6" />
-			</BlurFade>
-
-			<BlurFade delay={BLUR_FADE_DELAY * 3}>
-				<div className="flex justify-between items-center py-4 text-sm">
-					<Suspense fallback={<p className="h-5" />}>
-						<p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-							{Icons.calendar()}
-							{formattedDate}
-						</p>
-						<p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-							{readingTime} min read {Icons.reader()}
-						</p>
-					</Suspense>
-				</div>
-				<hr className="border-border mb-6" />
-			</BlurFade>
+			{post.toc.length >= 3 && (
+				<BlurFade delay={BLUR_FADE_DELAY * 4}>
+					<TableOfContents entries={post.toc} />
+				</BlurFade>
+			)}
 
 			<BlurFade delay={BLUR_FADE_DELAY * 4}>
 				<ArticleContent

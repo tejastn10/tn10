@@ -11,6 +11,7 @@ import { BLUR_FADE_DELAY, BOX_REVEAL_DURATION } from "@/constants/ui";
 import { POST_SLICE_NUMBER } from "@/constants/values";
 import { NoteCard } from "@/containers/NoteCard";
 import { getBlogPosts } from "@/data/blog";
+import { getIssueNumber, isNoteOrPaper, sortBlogPosts, toPostSummary } from "@/utils/blog";
 import { formatDate } from "@/utils/date";
 import { RemainingSection } from "./remaining-section";
 
@@ -22,39 +23,26 @@ export const metadata = {
 		"Welcome to my blog! Here, you will find my thoughts on software development, life, and anything else that comes to mind.",
 };
 
-const isNoteOrPaper = (slug: string): boolean =>
-	slug.startsWith("notes/") || slug.startsWith("papers/");
-
 const BlogPage = async (): Promise<JSX.Element> => {
-	const allPosts = await getBlogPosts();
+	// ? Copy before sorting: getBlogPosts() is cached and shared within the render
+	const allPosts = [...(await getBlogPosts())].sort(sortBlogPosts);
 	const posts = allPosts.filter((post) => !isNoteOrPaper(post.slug));
-	const notesAndPapers = allPosts
-		.filter((post) => isNoteOrPaper(post.slug))
-		.sort(
-			(a, b) =>
-				new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime()
-		);
+	const notesAndPapers = allPosts.filter((post) => isNoteOrPaper(post.slug));
 
-	const recentPosts: BentoCardProps[] = posts
-		.sort(
-			(a, b) =>
-				new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime()
-		)
-		.slice(0, POST_SLICE_NUMBER)
-		.map((post, index) => ({
-			name: post.metadata.about,
-			className:
-				index % 4 === 0 || index % 4 === 3
-					? "col-span-3 lg:col-span-2"
-					: "col-span-3 lg:col-span-1",
-			Icon: getLogo(post.metadata.about),
-			description: post.metadata.title,
-			subDescription: formatDate(post.metadata.publishedAt, true),
-			href: `/blog/${post.slug}`,
-			cta: "Read",
-		}));
+	const recentPosts: BentoCardProps[] = posts.slice(0, POST_SLICE_NUMBER).map((post, index) => ({
+		variant: "post",
+		name: post.metadata.title,
+		className:
+			index % 4 === 0 || index % 4 === 3 ? "col-span-3 lg:col-span-2" : "col-span-3 lg:col-span-1",
+		Icon: getLogo(post.metadata.about),
+		meta: post.metadata.about,
+		date: formatDate(post.metadata.publishedAt, true),
+		issue: getIssueNumber(post.slug),
+		href: `/blog/${post.slug}`,
+		cta: "Read",
+	}));
 
-	const remainingPosts = posts.slice(POST_SLICE_NUMBER);
+	const remainingPosts = posts.slice(POST_SLICE_NUMBER).map(toPostSummary);
 
 	return (
 		<section>
@@ -75,7 +63,7 @@ const BlogPage = async (): Promise<JSX.Element> => {
 			<BlurFade delay={BLUR_FADE_DELAY * 4}>
 				<BentoGrid className="auto-rows-[14rem]">
 					{recentPosts.map((post) => (
-						<BentoCard key={post.description} {...post} />
+						<BentoCard key={post.href} {...post} />
 					))}
 				</BentoGrid>
 			</BlurFade>
@@ -97,17 +85,10 @@ const BlogPage = async (): Promise<JSX.Element> => {
 						</Button>
 					</div>
 
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
 						{notesAndPapers.slice(0, NOTES_PREVIEW_COUNT).map((post, index) => (
 							<BlurFade key={post.slug} delay={BLUR_FADE_DELAY * 7 + index * 0.05}>
-								<NoteCard
-									slug={post.slug}
-									title={post.metadata.title}
-									description={post.metadata.description}
-									type={post.slug.startsWith("papers/") ? "Paper" : "Note"}
-									author={post.metadata.author}
-									readingStatus={post.metadata.readingStatus}
-								/>
+								<NoteCard {...toPostSummary(post)} />
 							</BlurFade>
 						))}
 					</div>

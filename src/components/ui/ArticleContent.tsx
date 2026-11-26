@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { CLIPBOARD_COPY_DELAY } from "@/constants/ui";
+
 type ArticleContentProps = {
 	html: string;
 	className?: string;
@@ -29,11 +31,15 @@ const ArticleContent = ({ html, className }: ArticleContentProps) => {
 			btn.addEventListener("click", async () => {
 				const code = pre.querySelector("code");
 				const text = code?.innerText ?? pre.innerText;
-				await navigator.clipboard.writeText(text);
-				btn.textContent = "copied!";
+				try {
+					await navigator.clipboard.writeText(text);
+					btn.textContent = "copied!";
+				} catch {
+					btn.textContent = "failed";
+				}
 				setTimeout(() => {
 					btn.textContent = "copy";
-				}, 2000);
+				}, CLIPBOARD_COPY_DELAY);
 			});
 
 			pre.appendChild(btn);

@@ -1,62 +1,30 @@
 "use client";
 
-import { type ChangeEvent, type FC, type MouseEvent, useMemo, useState } from "react";
+import type { FC } from "react";
 
 import { BlurFade } from "@/components/animated/BlurFade";
 import { getLogo } from "@/components/icons/Icons";
 import { Input } from "@/components/ui/Input";
-import {
-	Pagination,
-	PaginationContent,
-	PaginationItem,
-	PaginationLink,
-	PaginationNext,
-	PaginationPrevious,
-} from "@/components/ui/Pagination";
+import { PaginationControls } from "@/components/ui/Pagination";
 import { POSTS_PER_PAGE } from "@/constants/blog";
-import { TECH } from "@/constants/data";
 import { BLUR_FADE_DELAY } from "@/constants/ui";
 import { BlogCard } from "@/containers/BlogCard";
-
-import type { Post } from "@/data/blog";
-
-import { sortBlogPosts } from "@/utils/blog";
+import { usePagedSearch } from "@/hooks/usePagedSearch";
+import type { PostSummary } from "@/utils/blog";
 
 type RemainingSectionProps = {
-	remaining: Post[];
+	/** Already sorted newest first */
+	remaining: PostSummary[];
 };
 
+const matchesPost = (post: PostSummary, query: string): boolean =>
+	post.title.toLowerCase().includes(query);
+
 const RemainingSection: FC<RemainingSectionProps> = ({ remaining }) => {
-	const [search, setSearch] = useState("");
-	const [page, setPage] = useState(1);
-
-	const sortedPosts = useMemo(() => remaining.sort(sortBlogPosts), [remaining]);
-
-	const filtered = useMemo(
-		() =>
-			sortedPosts.filter((post) =>
-				post.metadata.title.toLowerCase().includes(search.toLowerCase())
-			),
-		[sortedPosts, search]
+	const { search, onSearchChange, page, totalPages, paginated, goToPage } = usePagedSearch(
+		remaining,
+		{ perPage: POSTS_PER_PAGE, matches: matchesPost }
 	);
-	const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
-	const paginated = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
-
-	const handleOnSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
-		setSearch(e.target.value);
-		setPage(1);
-	};
-
-	const handlePageChange = ({
-		e,
-		newPage,
-	}: {
-		e: MouseEvent<HTMLAnchorElement>;
-		newPage: number;
-	}): void => {
-		e.preventDefault();
-		if (newPage >= 1 && newPage <= totalPages) setPage(newPage);
-	};
 
 	return (
 		<>
@@ -66,36 +34,29 @@ const RemainingSection: FC<RemainingSectionProps> = ({ remaining }) => {
 			</BlurFade>
 
 			<BlurFade delay={BLUR_FADE_DELAY * 10} className="flex w-full items-center mb-8 gap-2">
-				<Input
-					type="text"
-					placeholder="Search posts..."
-					value={search}
-					onChange={handleOnSearchChange}
-				/>
+				<Input type="text" placeholder="Search posts..." value={search} onChange={onSearchChange} />
 			</BlurFade>
 
 			<BlurFade delay={BLUR_FADE_DELAY * 12}>
 				<div className="space-y-10">
 					{paginated.length > 0 ? (
 						paginated.map((post, id) => {
-							const { slug, metadata } = post;
-							const { title, description, publishedAt } = metadata;
-							const Icon = getLogo(metadata.about) || TECH.General;
+							const Icon = getLogo(post.about);
 
 							return (
-								<div key={String(id) + post.metadata.title} className="relative pl-18 group">
+								<div key={post.slug} className="relative pl-18 group">
 									<div className="absolute left-6 -translate-x-1/2 flex items-center justify-center w-10 h-10 bg-background border border-border transition-colors duration-300 group-hover:border-foreground/40">
 										<Icon className="text-muted-foreground transition-colors duration-300 group-hover:text-foreground" />
 									</div>
 
-									<BlurFade key={slug} delay={BLUR_FADE_DELAY * 2 + id * 0.05}>
+									<BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05}>
 										<BlogCard
-											slug={slug}
-											title={title}
-											description={description}
-											publishedAt={publishedAt}
-											source={post.source}
-											readingStatus={metadata.readingStatus}
+											slug={post.slug}
+											title={post.title}
+											description={post.description}
+											publishedAt={post.publishedAt}
+											readingTime={post.readingTime}
+											readingStatus={post.readingStatus}
 										/>
 									</BlurFade>
 								</div>
@@ -113,36 +74,7 @@ const RemainingSection: FC<RemainingSectionProps> = ({ remaining }) => {
 
 			{totalPages > 1 && (
 				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<Pagination className="mt-6">
-						<PaginationContent>
-							<PaginationItem>
-								<PaginationPrevious
-									href="#"
-									onClick={(e) => handlePageChange({ e, newPage: page - 1 })}
-								/>
-							</PaginationItem>
-							{Array.from({ length: totalPages }, (_, i) => {
-								const pageNumber = i + 1;
-								return (
-									<PaginationItem key={`page-${pageNumber}`}>
-										<PaginationLink
-											href="#"
-											isActive={page === pageNumber}
-											onClick={(e) => handlePageChange({ e, newPage: pageNumber })}
-										>
-											{pageNumber}
-										</PaginationLink>
-									</PaginationItem>
-								);
-							})}
-							<PaginationItem>
-								<PaginationNext
-									href="#"
-									onClick={(e) => handlePageChange({ e, newPage: page + 1 })}
-								/>
-							</PaginationItem>
-						</PaginationContent>
-					</Pagination>
+					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
 				</BlurFade>
 			)}
 		</>

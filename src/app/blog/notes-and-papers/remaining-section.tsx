@@ -1,55 +1,28 @@
 "use client";
 
-import { type ChangeEvent, type FC, type MouseEvent, useMemo, useState } from "react";
+import type { FC } from "react";
 
 import { BlurFade } from "@/components/animated/BlurFade";
 import { Input } from "@/components/ui/Input";
-import {
-	Pagination,
-	PaginationContent,
-	PaginationItem,
-	PaginationLink,
-	PaginationNext,
-	PaginationPrevious,
-} from "@/components/ui/Pagination";
+import { PaginationControls } from "@/components/ui/Pagination";
 import { POSTS_PER_PAGE } from "@/constants/blog";
 import { BLUR_FADE_DELAY } from "@/constants/ui";
 import { NoteCard } from "@/containers/NoteCard";
-
-import type { Post } from "@/data/blog";
+import { usePagedSearch } from "@/hooks/usePagedSearch";
+import type { PostSummary } from "@/utils/blog";
 
 type NotesRemainingSectionProps = {
-	remaining: Post[];
+	remaining: PostSummary[];
 };
 
+const matchesPost = (post: PostSummary, query: string): boolean =>
+	post.title.toLowerCase().includes(query);
+
 const NotesRemainingSection: FC<NotesRemainingSectionProps> = ({ remaining }) => {
-	const [search, setSearch] = useState("");
-	const [page, setPage] = useState(1);
-
-	const filtered = useMemo(
-		() =>
-			remaining.filter((post) => post.metadata.title.toLowerCase().includes(search.toLowerCase())),
-		[remaining, search]
+	const { search, onSearchChange, page, totalPages, paginated, goToPage } = usePagedSearch(
+		remaining,
+		{ perPage: POSTS_PER_PAGE, matches: matchesPost }
 	);
-
-	const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
-	const paginated = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
-
-	const handleOnSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
-		setSearch(e.target.value);
-		setPage(1);
-	};
-
-	const handlePageChange = ({
-		e,
-		newPage,
-	}: {
-		e: MouseEvent<HTMLAnchorElement>;
-		newPage: number;
-	}): void => {
-		e.preventDefault();
-		if (newPage >= 1 && newPage <= totalPages) setPage(newPage);
-	};
 
 	return (
 		<>
@@ -63,23 +36,16 @@ const NotesRemainingSection: FC<NotesRemainingSectionProps> = ({ remaining }) =>
 					type="text"
 					placeholder="Search notes & papers..."
 					value={search}
-					onChange={handleOnSearchChange}
+					onChange={onSearchChange}
 				/>
 			</BlurFade>
 
 			<BlurFade delay={BLUR_FADE_DELAY * 12}>
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
 					{paginated.length > 0 ? (
 						paginated.map((post, id) => (
 							<BlurFade key={post.slug} delay={BLUR_FADE_DELAY * 2 + id * 0.05}>
-								<NoteCard
-									slug={post.slug}
-									title={post.metadata.title}
-									description={post.metadata.description}
-									type={post.slug.startsWith("papers/") ? "Paper" : "Note"}
-									author={post.metadata.author}
-									readingStatus={post.metadata.readingStatus}
-								/>
+								<NoteCard {...post} />
 							</BlurFade>
 						))
 					) : (
@@ -94,36 +60,7 @@ const NotesRemainingSection: FC<NotesRemainingSectionProps> = ({ remaining }) =>
 
 			{totalPages > 1 && (
 				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<Pagination className="mt-6">
-						<PaginationContent>
-							<PaginationItem>
-								<PaginationPrevious
-									href="#"
-									onClick={(e) => handlePageChange({ e, newPage: page - 1 })}
-								/>
-							</PaginationItem>
-							{Array.from({ length: totalPages }, (_, i) => {
-								const pageNumber = i + 1;
-								return (
-									<PaginationItem key={`page-${pageNumber}`}>
-										<PaginationLink
-											href="#"
-											isActive={page === pageNumber}
-											onClick={(e) => handlePageChange({ e, newPage: pageNumber })}
-										>
-											{pageNumber}
-										</PaginationLink>
-									</PaginationItem>
-								);
-							})}
-							<PaginationItem>
-								<PaginationNext
-									href="#"
-									onClick={(e) => handlePageChange({ e, newPage: page + 1 })}
-								/>
-							</PaginationItem>
-						</PaginationContent>
-					</Pagination>
+					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
 				</BlurFade>
 			)}
 		</>

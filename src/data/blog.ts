@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import rehypeShiki from "@shikijs/rehype";
 import matter from "gray-matter";
+import { cache } from "react";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -9,23 +12,41 @@ import remarkRehype from "remark-rehype";
 
 import { unified } from "unified";
 
+import type { ReadingStatus } from "@/constants/book";
+import type { TECH } from "@/constants/data";
+import { DATA } from "@/data/resume";
+import { rehypeArticle, rehypeCodeGrid, rehypeEmoji, type TocEntry } from "@/utils/rehype";
+
+// ? Mirrors the frontmatter actually used in blog/**/*.mdx
 type PostMetadata = {
 	title: string;
-	date: string;
-	readingStatus?: "reading" | "completed" | "to-read";
+	publishedAt: string;
+	description?: string;
+	about: TECH;
+	updatedAt?: string;
+	image?: string;
+	/** Legacy alias for description */
+	summary?: string;
+	/** Notes and papers only */
+	author?: string;
+	readingStatus?: ReadingStatus;
 	series?: string;
 	part?: number;
-	[key: string]: any;
 };
 
 type Post = {
 	source: string;
 	metadata: PostMetadata;
 	slug: string;
+	toc: TocEntry[];
+};
+
+type RenderedMarkdown = {
+	html: string;
+	toc: TocEntry[];
 };
 
 type MarkdownToHTML = (markdown: string) => Promise<string>;
-type AllPosts = (dir: string) => Promise<(Post | null)[]>;
 
 const getMDXFiles = (directory: string, recursive = false): string[] => {
 	try {
@@ -50,67 +71,77 @@ const getMDXFiles = (directory: string, recursive = false): string[] => {
 	}
 };
 
-const markdownToHTML: MarkdownToHTML = async (markdown) => {
-	try {
-		const result = await unified()
-			.use(remarkParse) // Parses Markdown
-			.use(remarkRehype) // Transforms Markdown to HTML
-			.use(remarkGfm) // Adds support for GFM (GitHub Flavored Markdown)
-			.use(rehypeShiki, {
-				theme: "min-dark",
-				keepBackground: false,
-			}) // Adds syntax highlighting
-			.use(rehypeStringify) // Serializes HTML as a string
-			.process(markdown);
+// ? Built once and reused: plugin setup (and Shiki's highlighter) isn't repeated per post
+const processor = unified()
+	.use(remarkParse) // Parses Markdown
+	.use(remarkGfm) // Adds GFM (tables, strikethrough, task lists); must run before remarkRehype
+	.use(remarkRehype) // Transforms Markdown to HTML
+	.use(rehypeSlug) // Adds ids to headings
+	.use(rehypeAutolinkHeadings, {
+		behavior: "append",
+		properties: { className: ["heading-anchor"], ariaLabel: "Link to this section" },
+	}) // Empty anchor, so it adds no text when the post is imported elsewhere
+	.use(rehypeShiki, {
+		themes: { light: "min-light", dark: "min-dark" },
+		transformers: [
+			{
+				pre(node) {
+					node.properties["data-language"] = this.options.lang;
+				},
+			},
+		],
+	}) // Adds syntax highlighting
+	.use(rehypeCodeGrid) // Fixed-width cells so code and diagrams align in the site font
+	.use(rehypeEmoji) // Pins emoji to colour emoji fonts
+	.use(rehypeArticle, { siteUrl: DATA.url }) // Links, images, lede, table of contents
+	.use(rehypeStringify) // Serializes HTML as a string
+	.freeze();
 
-		return result.toString();
+const renderMarkdown = async (markdown: string): Promise<RenderedMarkdown> => {
+	try {
+		const result = await processor.process(markdown);
+		return { html: result.toString(), toc: result.data.toc ?? [] };
 	} catch (error) {
 		console.error("Error processing markdown:", error);
-		return ""; // Return an empty string or throw error based on your app’s error handling policy
+		return { html: "", toc: [] };
 	}
 };
 
-const getPost = async (slug: string): Promise<Post | null> => {
+const markdownToHTML: MarkdownToHTML = async (markdown) => (await renderMarkdown(markdown)).html;
+
+// ? cache(): generateMetadata and the page both ask for the same post in one render
+const getPost = cache(async (slug: string): Promise<Post | null> => {
 	try {
 		const filePath = path.join("blog", `${slug}.mdx`);
 		const source = fs.readFileSync(filePath, "utf-8");
 		const { content: rawContent, data: metadata } = matter(source);
-		const htmlContent = await markdownToHTML(rawContent);
+		const { html, toc } = await renderMarkdown(rawContent);
 
 		return {
-			source: htmlContent,
-			metadata: metadata as PostMetadata, // Cast metadata to PostMetadata
+			source: html,
+			metadata: metadata as PostMetadata,
 			slug,
+			toc,
 		};
 	} catch (error) {
 		console.error(`Error reading post for slug "${slug}":`, error);
-		return null; // Return null to indicate failure to load the post
+		return null;
 	}
-};
+});
 
-const getAllPosts: AllPosts = async (dir): Promise<Post[]> => {
-	const mdxFiles = getMDXFiles(dir, true);
+const getBlogPosts = cache(async (): Promise<Post[]> => {
+	const dir = path.join(process.cwd(), "blog");
 	const posts = await Promise.all(
-		mdxFiles.map(async (file) => {
+		getMDXFiles(dir, true).map((file) => {
 			const relativePath = path.relative(dir, file);
-			const slug = relativePath.slice(0, -path.extname(relativePath).length);
-			const post = await getPost(slug);
-			return post;
+			return getPost(relativePath.slice(0, -path.extname(relativePath).length));
 		})
 	);
 
-	return posts.filter(Boolean) as Post[]; // Filter out null values
-};
-
-const getBlogPosts = async (): Promise<Post[]> => {
-	const blogPosts = await getAllPosts(path.join(process.cwd(), "blog"));
-
-	const filteredBlogPosts = blogPosts.filter((post) => post !== null);
-	return filteredBlogPosts;
-};
+	return posts.filter((post): post is Post => post !== null);
+});
 
 export {
-	getAllPosts,
 	getBlogPosts,
 	getMDXFiles,
 	getPost,

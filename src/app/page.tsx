@@ -25,15 +25,17 @@ const Home: FC = () => {
 		.filter((project) => project.featured)
 		.slice(0, PROJECT_SLICE_NUMBER)
 		.map((project, index) => ({
+			variant: "project",
 			name: project.title,
 			className:
 				index % 4 === 0 || index % 4 === 3
 					? "col-span-3 lg:col-span-2"
 					: "col-span-3 lg:col-span-1",
-			Icon: getLogo(project.technologies[0] as Parameters<typeof getLogo>[0]),
+			Icon: getLogo(project.technologies[0]),
+			meta: project.purpose,
 			description: project.description,
 			href: project.links[0]?.href ?? "#",
-			cta: "View Project",
+			cta: "Open",
 		}));
 
 	return (
