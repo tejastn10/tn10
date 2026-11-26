@@ -180,6 +180,17 @@
 	line-height: 1.2;
 }
 
+/* Running text in articles, notes, papers and books: the rule above sets every element
+   directly, so prose and leading-* never reach it. 1.7 matches the code blocks and leaves
+   room for the bordered inline code between lines */
+.prose :is(p, li, blockquote, dd, dt, td, th) {
+	line-height: 1.7;
+}
+
+/* A heading that wraps with inline code in it needs the same room */
+.prose :is(h2, h3, h4):has(code) {
+	line-height: 1.6;
+}
 
 
 h1 {
@@ -241,8 +252,9 @@ pre > code {
 }
 
 /* ─── Inline code ─────────────────────────────────────────────── */
+/* em, not rem: code scales with its text, so it stays smaller than a table cell's */
 :not(pre) > code {
-	font-size: 0.875rem;
+	font-size: 0.875em;
 	font-weight: 500;
 	background: hsl(var(--muted));
 	color: hsl(var(--foreground));
@@ -293,6 +305,10 @@ article p.lede * {
 	font-size: 0.8rem;
 }
 
+/* Code in the lede stays a step smaller than its text, like everywhere else */
+article p.lede code {
+	font-size: 0.7rem;
+}
 
 article img,
 article video {
