@@ -26,6 +26,9 @@ export const metadata: Metadata = {
 		template: `%s | ${DATA.name}`,
 	},
 	description: DATA.description,
+	alternates: {
+		types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: `${DATA.name} — Blog` }] },
+	},
 	openGraph: {
 		title: `${DATA.name}`,
 		description: DATA.description,
