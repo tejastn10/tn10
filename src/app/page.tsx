@@ -56,10 +56,13 @@ const Home: FC = () => {
 						<div className="flex flex-col flex-1 space-y-1.5 min-w-0">
 							<BlurFade delay={BLUR_FADE_DELAY}>
 								<BoxReveal>
-									<GlowingText
-										text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-										className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-									/>
+									{/* The page's only <h1>; pr-0 undoes the global h1 padding */}
+									<h1 className="pr-0">
+										<GlowingText
+											text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
+											className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
+										/>
+									</h1>
 								</BoxReveal>
 								<h2 className="max-w-[600px] md:text-xl text-muted-foreground mt-2">
 									{DATA.description}

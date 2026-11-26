@@ -1,59 +1,26 @@
 "use client";
 
-import { type ChangeEvent, type FC, type MouseEvent, useMemo, useState } from "react";
+import type { FC } from "react";
 
 import { BlurFade } from "@/components/animated/BlurFade";
 import { Input } from "@/components/ui/Input";
-import {
-	Pagination,
-	PaginationContent,
-	PaginationItem,
-	PaginationLink,
-	PaginationNext,
-	PaginationPrevious,
-} from "@/components/ui/Pagination";
-import { POSTS_PER_PAGE } from "@/constants/blog";
+import { PaginationControls } from "@/components/ui/Pagination";
 import { BLUR_FADE_DELAY } from "@/constants/ui";
+import { PROJECTS_PER_PAGE } from "@/constants/values";
 import type { ProjectProps } from "@/containers/ProjectCard";
 import { TemplateCard } from "@/containers/TemplateCard";
+import { usePagedSearch } from "@/hooks/usePagedSearch";
+import { matchesProject } from "@/utils/project";
 
 type TemplatesSectionProps = {
 	templates: ProjectProps[];
 };
 
 const TemplatesSection: FC<TemplatesSectionProps> = ({ templates }) => {
-	const [search, setSearch] = useState("");
-	const [page, setPage] = useState(1);
-
-	const filtered = useMemo(
-		() =>
-			templates.filter(
-				(project) =>
-					project.title.toLowerCase().includes(search.toLowerCase()) ||
-					project.description.toLowerCase().includes(search.toLowerCase()) ||
-					project.purpose.toLowerCase().includes(search.toLowerCase()) ||
-					project.tags.some((tag) => tag.toLowerCase().includes(search.toLowerCase()))
-			),
-		[templates, search]
+	const { search, onSearchChange, page, totalPages, paginated, goToPage } = usePagedSearch(
+		templates,
+		{ perPage: PROJECTS_PER_PAGE, matches: matchesProject }
 	);
-	const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
-	const paginated = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
-
-	const handleOnSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
-		setSearch(e.target.value);
-		setPage(1);
-	};
-
-	const handlePageChange = ({
-		e,
-		newPage,
-	}: {
-		e: MouseEvent<HTMLAnchorElement>;
-		newPage: number;
-	}): void => {
-		e.preventDefault();
-		if (newPage >= 1 && newPage <= totalPages) setPage(newPage);
-	};
 
 	return (
 		<>
@@ -67,7 +34,7 @@ const TemplatesSection: FC<TemplatesSectionProps> = ({ templates }) => {
 					type="text"
 					placeholder="Search templates..."
 					value={search}
-					onChange={handleOnSearchChange}
+					onChange={onSearchChange}
 				/>
 			</BlurFade>
 
@@ -77,7 +44,6 @@ const TemplatesSection: FC<TemplatesSectionProps> = ({ templates }) => {
 						<BlurFade key={project.title} delay={BLUR_FADE_DELAY * 12 + id * 0.05}>
 							<TemplateCard
 								href={project.href}
-								key={project.title}
 								title={project.title}
 								description={project.description}
 								tags={project.tags}
@@ -95,36 +61,7 @@ const TemplatesSection: FC<TemplatesSectionProps> = ({ templates }) => {
 
 			{totalPages > 1 && (
 				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<Pagination className="mt-6">
-						<PaginationContent>
-							<PaginationItem>
-								<PaginationPrevious
-									href="#"
-									onClick={(e) => handlePageChange({ e, newPage: page - 1 })}
-								/>
-							</PaginationItem>
-							{Array.from({ length: totalPages }, (_, i) => {
-								const pageNumber = i + 1;
-								return (
-									<PaginationItem key={`page-${pageNumber}`}>
-										<PaginationLink
-											href="#"
-											isActive={page === pageNumber}
-											onClick={(e) => handlePageChange({ e, newPage: pageNumber })}
-										>
-											{pageNumber}
-										</PaginationLink>
-									</PaginationItem>
-								);
-							})}
-							<PaginationItem>
-								<PaginationNext
-									href="#"
-									onClick={(e) => handlePageChange({ e, newPage: page + 1 })}
-								/>
-							</PaginationItem>
-						</PaginationContent>
-					</Pagination>
+					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
 				</BlurFade>
 			)}
 		</>
