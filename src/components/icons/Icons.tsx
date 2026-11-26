@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { FaAws } from "react-icons/fa6";
 import { GoContainer } from "react-icons/go";
-import { PiTreeStructure } from "react-icons/pi";
+import { PiTreeStructure, PiWarehouse } from "react-icons/pi";
 import {
 	RiArticleLine,
 	RiBook2Line,
@@ -67,6 +67,7 @@ import {
 	SiGitlab,
 	SiGnubash,
 	SiGo,
+	SiGooglebigquery,
 	SiGooglecloud,
 	SiGraphql,
 	SiHomebrew,
@@ -191,6 +192,9 @@ const Icons = {
 	sqlite: (props?: IconProps) => <SiSqlite {...props} />,
 	firebase: (props?: IconProps) => <SiFirebase {...props} />,
 	clickhouse: (props?: IconProps) => <SiClickhouse {...props} />,
+	bigquery: (props?: IconProps) => <SiGooglebigquery {...props} />,
+	// ? No Redshift mark in any icon set; a warehouse stands in for the data warehouse
+	redshift: (props?: IconProps) => <PiWarehouse {...props} />,
 	supabase: (props?: IconProps) => <SiSupabase {...props} />,
 
 	// * Testing
@@ -305,6 +309,8 @@ const logos: Record<TECH, (props?: IconProps) => JSX.Element> = {
 	SQLite: Icons.sqlite,
 	Firebase: Icons.firebase,
 	ClickHouse: Icons.clickhouse,
+	BigQuery: Icons.bigquery,
+	Redshift: Icons.redshift,
 	Supabase: Icons.supabase,
 
 	// * Testing

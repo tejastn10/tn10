@@ -156,44 +156,61 @@ export const DATA = {
 	],
 
 	skills: [
-		[
-			{ icon: Icons.javascript(), name: "JavaScript" },
-			{ icon: Icons.typescript(), name: "TypeScript" },
-			{ icon: Icons.python(), name: "Python" },
-			{ icon: Icons.dart(), name: "Dart" },
-			{ icon: Icons.go(), name: "Go" },
-			{ icon: Icons.git(), name: "Git" },
-		],
-		[
-			{ icon: Icons.react(), name: "React" },
-			{ icon: Icons.redux(), name: "Redux" },
-			{ icon: Icons.reduxsaga(), name: "Redux Saga" },
-			{ icon: Icons.nextjs(), name: "Next.js" },
-			{ icon: Icons.tailwind(), name: "Tailwind CSS" },
-			{ icon: Icons.flutter(), name: "Flutter" },
-		],
-		[
-			{ icon: Icons.rest(), name: "Rest" },
-			{ icon: Icons.websockets(), name: "WebSockets" },
-			{ icon: Icons.node(), name: "Node.js" },
-			{ icon: Icons.nestjs(), name: "Nest.js" },
-			{ icon: Icons.express(), name: "Express" },
-			{ icon: Icons.fastify(), name: "Fastify" },
-			{ icon: Icons.jest(), name: "Jest" },
-		],
-		[
-			{ icon: Icons.postgres(), name: "Postgres" },
-			{ icon: Icons.mongo(), name: "MongoDB" },
-			{ icon: Icons.redis(), name: "Redis" },
-			{ icon: Icons.firebase(), name: "Firebase" },
-		],
-		[
-			{ icon: Icons.docker(), name: "Docker" },
-			{ icon: Icons.vercel(), name: "Vercel" },
-			{ icon: Icons.aws(), name: "AWS" },
-			{ icon: Icons.nginx(), name: "Nginx" },
-			{ icon: Icons.actions(), name: "Github Actions" },
-		],
+		{
+			label: "Languages",
+			items: [
+				{ icon: Icons.javascript(), name: "JavaScript" },
+				{ icon: Icons.typescript(), name: "TypeScript" },
+				{ icon: Icons.python(), name: "Python" },
+				{ icon: Icons.dart(), name: "Dart" },
+				{ icon: Icons.go(), name: "Go" },
+				{ icon: Icons.git(), name: "Git" },
+			],
+		},
+		{
+			label: "Frontend",
+			items: [
+				{ icon: Icons.react(), name: "React" },
+				{ icon: Icons.redux(), name: "Redux" },
+				{ icon: Icons.reduxsaga(), name: "Redux Saga" },
+				{ icon: Icons.nextjs(), name: "Next.js" },
+				{ icon: Icons.tailwind(), name: "Tailwind CSS" },
+				{ icon: Icons.flutter(), name: "Flutter" },
+			],
+		},
+		{
+			label: "Backend",
+			items: [
+				{ icon: Icons.rest(), name: "Rest" },
+				{ icon: Icons.websockets(), name: "WebSockets" },
+				{ icon: Icons.node(), name: "Node.js" },
+				{ icon: Icons.nestjs(), name: "Nest.js" },
+				{ icon: Icons.express(), name: "Express" },
+				{ icon: Icons.fastify(), name: "Fastify" },
+				{ icon: Icons.jest(), name: "Jest" },
+			],
+		},
+		{
+			label: "Data",
+			items: [
+				{ icon: Icons.postgres(), name: "Postgres" },
+				{ icon: Icons.mongo(), name: "MongoDB" },
+				{ icon: Icons.redis(), name: "Redis" },
+				{ icon: Icons.firebase(), name: "Firebase" },
+				{ icon: Icons.bigquery(), name: "BigQuery" },
+				{ icon: Icons.redshift(), name: "Redshift" },
+			],
+		},
+		{
+			label: "Infra",
+			items: [
+				{ icon: Icons.docker(), name: "Docker" },
+				{ icon: Icons.vercel(), name: "Vercel" },
+				{ icon: Icons.aws(), name: "AWS" },
+				{ icon: Icons.nginx(), name: "Nginx" },
+				{ icon: Icons.actions(), name: "Github Actions" },
+			],
+		},
 	],
 
 	projects: [

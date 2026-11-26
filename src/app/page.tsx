@@ -5,15 +5,14 @@ import { BlurFade } from "@/components/animated/BlurFade";
 import { BootIntro } from "@/components/animated/BootIntro";
 import { BoxReveal } from "@/components/animated/BoxReveal";
 import { GlowingText } from "@/components/animated/GlowingText";
-import { Marquee } from "@/components/animated/Marquee";
 import { getLogo, Icons } from "@/components/icons/Icons";
 import { Avatar, AvatarFallback } from "@/components/ui/Avatar";
-import { Badge } from "@/components/ui/Badge";
 import { PixelAvatar } from "@/components/ui/PixelAvatar";
 import { BLUR_FADE_DELAY } from "@/constants/ui";
 import { PROJECT_SLICE_NUMBER } from "@/constants/values";
 import { CourseCard } from "@/containers/CourseCard";
 import { GitHubContributions } from "@/containers/GithubContributions";
+import { TechStack } from "@/containers/TechStack";
 import { WorkbenchShowcase } from "@/containers/WorkbenchShowcase";
 import { DATA } from "@/data/resume";
 
@@ -111,26 +110,10 @@ const Home: FC = () => {
 							<h2 className="text-xl font-bold tracking-tight mb-2">Tech stack</h2>
 						</BlurFade>
 
-						{DATA.skills.map((skill) => {
-							const skillKey = skill.map((s) => s.name).join("-");
-							return (
-								<div key={skillKey} className="relative">
-									<Marquee reverse={skillKey.length % 2 === 0}>
-										{skill.map((s, i) => (
-											<BlurFade key={s.name} delay={BLUR_FADE_DELAY * 7 + i * 0.05} yOffset={0}>
-												<Badge key={s.name} variant="outline">
-													{s.icon}
-													<span className="ml-2">{s.name}</span>
-												</Badge>
-											</BlurFade>
-										))}
-									</Marquee>
-
-									<div className="absolute top-0 left-0 right-0 bottom-0 bg-linear-to-l from-white via-transparent to-transparent dark:from-black dark:via-transparent dark:to-transparent" />
-									<div className="absolute top-0 left-0 right-0 bottom-0 bg-linear-to-r from-white via-transparent to-transparent dark:from-black dark:via-transparent dark:to-transparent" />
-								</div>
-							);
-						})}
+						{/* One fade for the whole terminal rather than one per line */}
+						<BlurFade delay={BLUR_FADE_DELAY * 7}>
+							<TechStack rows={DATA.skills} />
+						</BlurFade>
 					</div>
 				</section>
 

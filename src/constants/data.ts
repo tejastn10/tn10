@@ -43,6 +43,8 @@ enum TECH {
 	SQLite = "SQLite",
 	Firebase = "Firebase",
 	ClickHouse = "ClickHouse",
+	BigQuery = "BigQuery",
+	Redshift = "Redshift",
 	Supabase = "Supabase",
 
 	// * Testing
