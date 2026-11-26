@@ -5,7 +5,7 @@ import { BlurFade } from "@/components/animated/BlurFade";
 import { BootIntro } from "@/components/animated/BootIntro";
 import { BoxReveal } from "@/components/animated/BoxReveal";
 import { GlowingText } from "@/components/animated/GlowingText";
-import { getLogo, Icons } from "@/components/icons/Icons";
+import { getLogo } from "@/components/icons/Icons";
 import { Avatar, AvatarFallback } from "@/components/ui/Avatar";
 import { PixelAvatar } from "@/components/ui/PixelAvatar";
 import { BLUR_FADE_DELAY } from "@/constants/ui";
@@ -209,13 +209,20 @@ const Home: FC = () => {
 					</div>
 				</section>
 
-				{/* ── Easter Egg ────────────────────────────────────────── */}
+				{/* ── Easter Egg: a tiny shelf; on hover one spine is pulled out, one tips over ── */}
 				<Link
 					href="/books"
 					aria-label="books"
-					className="fixed left-0 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-1.5 py-3 px-1.5 text-muted-foreground/20 transition-colors duration-200 hover:text-muted-foreground/60"
+					className="group fixed left-0 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-1.5 py-3 px-1.5 text-muted-foreground/20 transition-colors duration-200 hover:text-muted-foreground/60"
 				>
-					{Icons.book({ className: "size-3" })}
+					<span aria-hidden="true" className="flex flex-col items-center">
+						<span className="flex h-5 items-end gap-px">
+							<span className="h-3.5 w-1 border border-current" />
+							<span className="h-5 w-1.5 border border-current transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1" />
+							<span className="h-4 w-1 origin-bottom-right border border-current transition-transform duration-300 ease-out motion-safe:group-hover:rotate-12" />
+						</span>
+						<span className="h-px w-5 bg-current" />
+					</span>
 					<span className="[writing-mode:vertical-rl] [text-orientation:upright] text-[10px] font-mono tracking-widest">
 						psst
 					</span>
