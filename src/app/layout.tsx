@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { PageLines } from "@/components/ui/PageLines";
-import { TooltipProvider } from "@/components/ui/Tooltip";
 import { TopNavbar } from "@/containers/TopNavbar";
 
 import { DATA } from "@/data/resume";
@@ -76,10 +75,8 @@ export default function RootLayout({
 			>
 				<div className="fixed inset-0 -z-10 overflow-hidden"></div>
 				<ThemeProvider attribute="class" defaultTheme="dark">
-					<TooltipProvider delayDuration={0}>
-						<TopNavbar />
-						{children}
-					</TooltipProvider>
+					<TopNavbar />
+					{children}
 
 					<PageLines />
 				</ThemeProvider>
