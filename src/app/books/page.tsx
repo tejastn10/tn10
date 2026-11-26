@@ -45,13 +45,12 @@ const BooksPage = async (): Promise<JSX.Element> => {
 	const currentYear = new Date().getFullYear();
 	const lastYear = currentYear - 1;
 
-	const completedBooks = books.filter((b) => b.metadata.readingStatus === "completed");
-
-	const countByYear = (year: number) =>
-		completedBooks.filter((b) => b.metadata.finishedOn?.startsWith(String(year))).length;
-
-	const thisYearCount = countByYear(currentYear);
-	const lastYearCount = countByYear(lastYear);
+	// Oldest first, so each shelf fills left to right through the year
+	const shelfFor = (year: number) =>
+		completed
+			.filter((book) => book.finishedOn?.startsWith(String(year)))
+			.reverse()
+			.map(({ slug, title, author, finishedOn }) => ({ slug, title, author, finishedOn }));
 
 	return (
 		<section className="relative">
@@ -65,9 +64,9 @@ const BooksPage = async (): Promise<JSX.Element> => {
 					<span className="section-label">[ Reading Progress ]</span>
 					<ReadingXP
 						lastYear={lastYear}
-						lastYearCount={lastYearCount}
+						lastYearBooks={shelfFor(lastYear)}
 						currentYear={currentYear}
-						currentYearCount={thisYearCount}
+						currentYearBooks={shelfFor(currentYear)}
 					/>
 				</div>
 			</BlurFade>

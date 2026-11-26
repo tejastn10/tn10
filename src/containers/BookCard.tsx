@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { FC } from "react";
 import { Icons } from "@/components/icons/Icons";
-import { Badge } from "@/components/ui/Badge";
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
+import { READING_STATUS_LABEL, READING_STATUS_RIBBON, type ReadingStatus } from "@/constants/book";
+import { formatShortDate } from "@/utils/date";
+import { cx } from "@/utils/tailwind";
 
 type BookCardProps = {
 	slug: string;
@@ -10,16 +11,11 @@ type BookCardProps = {
 	author: string;
 	description: string;
 	category: string;
-	readingStatus: "reading" | "completed" | "to-read";
+	readingStatus: ReadingStatus;
 	finishedOn?: string;
 };
 
-const statusLabel: Record<BookCardProps["readingStatus"], string> = {
-	reading: "Reading",
-	completed: "Completed",
-	"to-read": "To Read",
-};
-
+// ? A hardcover: ridged spine, page edges, a status ribbon, and a cover that opens on hover
 const BookCard: FC<BookCardProps> = ({
 	slug,
 	title,
@@ -29,44 +25,61 @@ const BookCard: FC<BookCardProps> = ({
 	readingStatus,
 	finishedOn,
 }) => {
-	const formattedFinishedDate = finishedOn
-		? new Date(finishedOn).toLocaleDateString("en-US", {
-				year: "numeric",
-				month: "short",
-			})
-		: null;
+	const formattedFinishedDate = finishedOn ? formatShortDate(finishedOn, { day: false }) : null;
 
 	return (
-		<Card className="flex flex-col p-4 h-full transition-colors duration-200 hover:bg-accent/20 group border border-border/50">
-			<Link href={`/books/${slug}`} className="flex flex-col flex-1">
-				<CardHeader className="p-0 mb-3">
-					<div className="flex items-start justify-between gap-3">
-						<CardTitle className="text-sm font-bold tracking-tight group-hover:text-foreground transition-colors duration-200 leading-snug">
-							{title}
-						</CardTitle>
-						<Badge variant="outline" noHover className="shrink-0 font-mono text-[10px]">
-							{statusLabel[readingStatus]}
-						</Badge>
-					</div>
-					<p className="font-mono text-xs text-muted-foreground mt-1 tracking-wide">by {author}</p>
-				</CardHeader>
+		<Link
+			href={`/books/${slug}`}
+			className="group relative flex h-full pt-5 pr-1.5 [perspective:1200px]"
+		>
+			{/* Page edges, peeking out from under the cover */}
+			<span
+				aria-hidden="true"
+				className="absolute top-[calc(1.25rem+6px)] bottom-1.5 right-0 left-4 border border-border bg-background bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_2px,hsl(var(--border))_2px,hsl(var(--border))_3px)]"
+			/>
 
-				<CardDescription className="text-xs text-muted-foreground leading-relaxed flex-1">
-					{description}
-				</CardDescription>
+			{/* Bookmark ribbon: tucked between the pages, sticking out above the top edge. It sits
+			    outside the cover so it stays put while the cover swings, and rises on hover. */}
+			<span
+				aria-hidden="true"
+				className={cx(
+					"absolute top-0 right-8 z-[5] h-12 w-3.5 transition-transform duration-500 ease-out [clip-path:polygon(0_0,50%_5px,100%_0,100%_100%,0_100%)] group-hover:-translate-y-2",
+					READING_STATUS_RIBBON[readingStatus]
+				)}
+			/>
 
-				<CardFooter className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mt-4 pt-3 font-mono p-0">
-					<p className="inline-flex items-center gap-1.5">
-						<Icons.template className="w-3 h-3" /> {category}
+			<div className="relative z-10 flex flex-1 origin-left border border-border bg-card transition-transform duration-500 ease-out group-hover:[transform:rotateY(-12deg)]">
+				{/* Spine with head and tail bands */}
+				<span aria-hidden="true" className="relative w-3 shrink-0 border-r border-border">
+					{["top-2.5", "top-3.5", "bottom-2.5", "bottom-3.5"].map((ridge) => (
+						<span key={ridge} className={cx("absolute inset-x-0 h-px bg-border", ridge)} />
+					))}
+				</span>
+
+				<div className="flex flex-1 flex-col p-4 pr-6">
+					<p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+						{category}
 					</p>
-					{formattedFinishedDate && (
-						<p className="inline-flex items-center gap-1.5">
-							<Icons.check className="w-3 h-3" /> {formattedFinishedDate}
-						</p>
-					)}
-				</CardFooter>
-			</Link>
-		</Card>
+					<h3 className="mt-2 text-sm font-bold leading-snug tracking-tight">{title}</h3>
+					<p className="mt-1 font-mono text-xs tracking-wide text-muted-foreground">by {author}</p>
+
+					<p className="mt-3 line-clamp-3 flex-1 text-xs leading-relaxed text-muted-foreground">
+						{description}
+					</p>
+
+					<div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+						<span className={cx(readingStatus === "completed" && "text-foreground")}>
+							{READING_STATUS_LABEL[readingStatus]}
+						</span>
+						{formattedFinishedDate && (
+							<span className="inline-flex items-center gap-1.5">
+								<Icons.check className="size-3" /> {formattedFinishedDate}
+							</span>
+						)}
+					</div>
+				</div>
+			</div>
+		</Link>
 	);
 };
 
