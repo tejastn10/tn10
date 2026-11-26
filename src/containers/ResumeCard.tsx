@@ -19,7 +19,10 @@ type ResumeCardProps = {
 	altText: string;
 	company: string;
 	href?: string;
-	period: string;
+	start: string;
+	end: string;
+	/** e.g. "1y 7m", computed on the server so it can't differ between server and client */
+	duration?: string;
 	expanded?: boolean;
 	roles: readonly {
 		title: string;
@@ -35,7 +38,9 @@ const ResumeCard: FC<ResumeCardProps> = ({
 	altText,
 	company,
 	href,
-	period,
+	start,
+	end,
+	duration,
 	roles,
 	expanded,
 }) => {
@@ -56,7 +61,7 @@ const ResumeCard: FC<ResumeCardProps> = ({
 			className="block"
 			onClick={handleClick}
 		>
-			<Card className="p-5 group border-0">
+			<Card className="px-2 py-5 sm:p-5 group border-0">
 				{/* Header: logo + company info + period */}
 				<div className="flex items-start gap-4">
 					<Avatar className="border border-border size-11 shrink-0">
@@ -77,8 +82,16 @@ const ResumeCard: FC<ResumeCardProps> = ({
 									)}
 								/>
 							</h3>
-							<span className="text-xs font-mono text-muted-foreground shrink-0 tabular-nums">
-								{period}
+							{/* Departure-board chips: start → end, then how long */}
+							<span className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] tabular-nums text-muted-foreground">
+								<span className="border border-border bg-muted px-1.5 py-0.5 text-foreground">
+									{start}
+								</span>
+								→
+								<span className="border border-border bg-muted px-1.5 py-0.5 text-foreground">
+									{end}
+								</span>
+								{duration && <span className="pl-1">{duration}</span>}
 							</span>
 						</div>
 
@@ -105,13 +118,14 @@ const ResumeCard: FC<ResumeCardProps> = ({
 						}}
 						className="overflow-hidden"
 					>
-						<div className="mt-5 flex gap-4">
-							{/* Spacer matching the avatar column */}
-							<div className="size-11 shrink-0" />
+						<div className="mt-5 flex gap-4 pl-[21px] sm:pl-0">
+							{/* Spacer matching the avatar column; dropped on phones so roles get the width */}
+							<div className="hidden size-11 shrink-0 sm:block" />
 							<div className="flex-1 border-l border-border pl-4">
 								{roles.map((role, index) => (
 									<BlurFade key={role.title} delay={BLUR_FADE_DELAY * 15 + index * 0.05}>
 										<RoleCard
+											index={index}
 											title={role.title}
 											dates={`${role.start} - ${role.end ?? "Present"}`}
 											description={role.description}

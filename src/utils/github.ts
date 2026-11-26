@@ -38,4 +38,50 @@ const applyRelativeLevels = (data: ContributionData): ContributionData => {
 	};
 };
 
-export { applyRelativeLevels, fetchContributions, groupIntoWeeks };
+type ContributionStats = {
+	activeDays: number;
+	longestStreak: number;
+	currentStreak: number;
+	bestDay?: Contribution;
+};
+
+// ? Only days up to `today` count: the API returns the whole year, future days as zeros
+const getContributionStats = (
+	contributions: Contribution[],
+	today: string = new Date().toISOString().slice(0, 10)
+): ContributionStats => {
+	const days = contributions
+		.filter((c) => c.date <= today)
+		.sort((a, b) => a.date.localeCompare(b.date));
+
+	let longestStreak = 0;
+	let run = 0;
+	let bestDay: Contribution | undefined;
+	for (const day of days) {
+		run = day.count > 0 ? run + 1 : 0;
+		longestStreak = Math.max(longestStreak, run);
+		if (day.count > (bestDay?.count ?? 0)) bestDay = day;
+	}
+
+	// A streak is still alive if today simply hasn't had a contribution yet
+	let currentStreak = 0;
+	for (let i = days.length - 1; i >= 0; i--) {
+		if (days[i].count > 0) currentStreak++;
+		else if (i < days.length - 1 || days[i].date !== today) break;
+	}
+
+	return {
+		activeDays: days.filter((d) => d.count > 0).length,
+		longestStreak,
+		currentStreak,
+		bestDay,
+	};
+};
+
+export {
+	applyRelativeLevels,
+	type ContributionStats,
+	fetchContributions,
+	getContributionStats,
+	groupIntoWeeks,
+};

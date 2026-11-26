@@ -6,7 +6,6 @@ import { Icons } from "@/components/icons/Icons";
 import { MotionDiv } from "@/components/motion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
-import { Card, CardHeader } from "@/components/ui/Card";
 
 import { cx } from "@/utils/tailwind";
 
@@ -22,6 +21,8 @@ type CourseCardProps = {
 	badges?: readonly string[];
 };
 
+// ? A diploma: double-ruled frame, a seal behind the logo that turns on hover, and a
+// ? transcript-style dotted leader between the school and its dates
 const CourseCard: FC<CourseCardProps> = ({
 	href,
 	badges,
@@ -34,6 +35,8 @@ const CourseCard: FC<CourseCardProps> = ({
 	title,
 }) => {
 	const [isExpanded, setIsExpanded] = useState(false);
+	const classOf = period.match(/(\d{4})\s*$/)?.[1];
+
 	const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
 		if (description) {
 			e.preventDefault();
@@ -46,58 +49,65 @@ const CourseCard: FC<CourseCardProps> = ({
 			target="_blank"
 			href={href || "#"}
 			rel="noopener noreferrer"
-			className="block"
+			className="group block border border-border bg-card p-1 transition-colors duration-300 hover:border-foreground/40"
 			onClick={handleClick}
 		>
-			<Card className="flex gap-4 p-5 group">
-				{/* Logo */}
-				<Avatar className="border border-border size-11 shrink-0 bg-muted-background dark:bg-foreground">
-					<AvatarImage src={logoUrl} alt={altText} className="object-contain" />
-					<AvatarFallback className="text-xs font-mono">{altText[0]}</AvatarFallback>
-				</Avatar>
+			<div className="flex gap-5 border border-border/70 p-5">
+				{/* Seal: a dashed diamond behind the logo */}
+				<div className="relative grid size-14 shrink-0 place-items-center">
+					<span
+						aria-hidden="true"
+						className="absolute inset-1 rotate-45 border border-dashed border-muted-foreground/50 transition-transform duration-700 ease-out group-hover:rotate-[135deg]"
+					/>
+					<Avatar className="relative size-9 border border-border bg-muted-background dark:bg-foreground">
+						<AvatarImage src={logoUrl} alt={altText} className="object-contain" />
+						<AvatarFallback className="font-mono text-xs">{altText[0]}</AvatarFallback>
+					</Avatar>
+				</div>
 
-				{/* Content */}
-				<div className="flex-1 min-w-0">
-					<CardHeader className="p-0 space-y-1.5">
-						{/* Title + period: stacks on mobile, side by side on sm+ */}
-						<div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3">
-							<h3 className="flex items-center gap-1.5 font-semibold text-sm leading-snug min-w-0 flex-wrap">
-								<span className="truncate">{title}</span>
-								{badges && badges.length > 0 && (
-									<span className="inline-flex gap-1 shrink-0">
-										{badges.map((badge, index) => (
-											<Badge variant="secondary" className="text-[10px]" key={index + badge}>
-												{badge}
-											</Badge>
-										))}
-									</span>
-								)}
-								<Icons.chevron
-									className={cx(
-										"size-3.5 shrink-0 opacity-0 transition-all duration-300 ease-out group-hover:opacity-100",
-										isExpanded ? "rotate-90" : "rotate-0"
-									)}
-								/>
-							</h3>
+				<div className="min-w-0 flex-1">
+					<div className="flex items-baseline gap-2">
+						<h3 className="flex min-w-0 items-center gap-1.5 text-sm font-semibold leading-snug">
+							<span className="truncate">{title}</span>
+							{badges && badges.length > 0 && (
+								<span className="inline-flex shrink-0 gap-1">
+									{badges.map((badge) => (
+										<Badge variant="secondary" className="text-[10px]" key={badge}>
+											{badge}
+										</Badge>
+									))}
+								</span>
+							)}
+						</h3>
+						<span
+							aria-hidden="true"
+							className="hidden min-w-6 flex-1 translate-y-[-3px] border-b border-dotted border-muted-foreground/40 sm:block"
+						/>
+						<span className="hidden shrink-0 font-mono text-xs tabular-nums text-muted-foreground sm:inline">
+							{period}
+						</span>
+					</div>
 
-							<span className="font-mono text-xs tabular-nums text-muted-foreground shrink-0 sm:text-right">
-								{period}
+					{subtitle && (
+						<p className="mt-1.5 text-xs italic leading-snug text-muted-foreground">{subtitle}</p>
+					)}
+
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border/70 pt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+						<span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+							{location && (
+								<span className="inline-flex items-center gap-1.5">
+									{Icons.location()}
+									{location}
+								</span>
+							)}
+							<span className="tabular-nums sm:hidden">{period}</span>
+						</span>
+						{classOf && (
+							<span className="-rotate-3 border border-foreground/60 px-1.5 py-0.5 text-foreground transition-transform duration-300 group-hover:rotate-0">
+								Class of {classOf}
 							</span>
-						</div>
-
-						{/* Degree / subtitle */}
-						{subtitle && (
-							<p className="font-mono text-xs text-muted-foreground leading-snug">{subtitle}</p>
 						)}
-
-						{/* Location */}
-						{location && (
-							<p className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-								{Icons.location()}
-								{location}
-							</p>
-						)}
-					</CardHeader>
+					</div>
 
 					{description && (
 						<MotionDiv
@@ -106,17 +116,23 @@ const CourseCard: FC<CourseCardProps> = ({
 								opacity: isExpanded ? 1 : 0,
 								height: isExpanded ? "auto" : 0,
 							}}
-							transition={{
-								duration: 0.7,
-								ease: [0.16, 1, 0.3, 1],
-							}}
-							className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed overflow-hidden"
+							transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+							className="overflow-hidden text-xs leading-relaxed text-muted-foreground sm:text-sm"
 						>
-							{description}
+							<p className="pt-3">{description}</p>
 						</MotionDiv>
 					)}
+
+					{description && (
+						<Icons.chevron
+							className={cx(
+								"mt-2 size-3.5 opacity-0 transition-all duration-300 ease-out group-hover:opacity-100",
+								isExpanded ? "rotate-90" : "rotate-0"
+							)}
+						/>
+					)}
 				</div>
-			</Card>
+			</div>
 		</Link>
 	);
 };

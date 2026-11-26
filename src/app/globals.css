@@ -520,6 +520,21 @@ article strong {
 	--color-ring: hsl(30, 35%, 10%);
 }
 
+/* ─── GitHub skyline: lift a day's column on hover ────────────── */
+.gh-tile {
+	transition: transform 0.2s ease-out;
+}
+
+.gh-tile:hover {
+	transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gh-tile:hover {
+		transform: none;
+	}
+}
+
 /* ─── Animation utilities ─────────────────────────────────────── */
 @utility animate-caret {
 	opacity: 1;

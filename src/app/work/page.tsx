@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { BLUR_FADE_DELAY, BOX_REVEAL_DURATION } from "@/constants/ui";
 import { ResumeCard } from "@/containers/ResumeCard";
 import { DATA } from "@/data/resume";
+import { formatDuration } from "@/utils/date";
+import { cx } from "@/utils/tailwind";
 
 export const metadata = {
 	title: "Work",
@@ -31,35 +33,53 @@ const Work: FC = () => {
 				<h2 className="font-bold text-3xl mb-4 tracking-tighter">Work History</h2>
 			</BlurFade>
 
-			<div className="max-w-5xl mx-auto pt-4">
-				<div className="relative flex flex-col gap-6">
+			{/* Career line: a track down the left with a station per company; the current one pulses */}
+			<div className="relative mx-auto max-w-5xl pt-4 pb-8 pl-10">
+				<span aria-hidden="true" className="absolute top-10 bottom-10 left-[15px] w-px bg-border" />
+
+				<div className="flex flex-col gap-6">
 					{DATA.work.map((work, index) => {
-						const period = `${work.start} - ${work.end ?? "Present"}`;
+						const current = work.end === "Present";
 
 						return (
-							<div key={work.company} className="relative">
-								<div className="flex flex-col md:flex-row">
-									<div className="flex-1 relative">
-										<div className="relative z-10">
-											<BlurFade delay={BLUR_FADE_DELAY * (4 + index)}>
-												<div>
-													<ResumeCard
-														key={work.company}
-														logoUrl={work.logoUrl}
-														location={work.location}
-														altText={work.company}
-														company={work.company}
-														href={work.href}
-														period={period}
-														roles={work.roles}
-														expanded={true}
-													/>
-												</div>
-											</BlurFade>
-										</div>
-									</div>
-								</div>
-							</div>
+							<BlurFade
+								key={work.company}
+								delay={BLUR_FADE_DELAY * (4 + index)}
+								className="relative"
+							>
+								<span
+									aria-hidden="true"
+									className="absolute top-[26px] -left-[30px] grid size-[11px] place-items-center"
+								>
+									{current && (
+										<span className="absolute inset-0 animate-ping bg-foreground/40 motion-reduce:animate-none" />
+									)}
+									<span
+										className={cx(
+											"relative size-full border",
+											current ? "border-foreground bg-foreground" : "border-border bg-card"
+										)}
+									/>
+								</span>
+								{current && (
+									<span className="absolute top-[45px] -left-[37px] font-mono text-[9px] tracking-[0.12em] text-foreground">
+										NOW
+									</span>
+								)}
+
+								<ResumeCard
+									logoUrl={work.logoUrl}
+									location={work.location}
+									altText={work.company}
+									company={work.company}
+									href={work.href}
+									start={work.start}
+									end={work.end}
+									duration={formatDuration(work.start, work.end)}
+									roles={work.roles}
+									expanded={true}
+								/>
+							</BlurFade>
 						);
 					})}
 				</div>
