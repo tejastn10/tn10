@@ -774,6 +774,8 @@ export const DATA = {
 			"A personal collection of agent skills, instructions, and MCP configuration for coding agents — reused across Claude Code, VS Code agents, and Codex so every agent pulls from the same conventions.",
 		href: "https://github.com/tejastn10/workbench",
 		site: "https://www.workbench.tejastn10.com",
+		// Agents that load the workbench, drawn as the patch-bay jacks
+		agents: ["Claude Code", "VS Code agents", "Codex"],
 		highlights: [
 			"14 skill categories — workflows, planning, design, PR review, quality, data, queues, observability, deployment, incident, security, study, visual, meta",
 			"Distributed 3 ways: a portable `npx skills add` install for any agent, a managed Claude Code plugin with slash commands + MCP, or clone-and-symlink",
@@ -781,18 +783,6 @@ export const DATA = {
 			"Ships its own validator, lefthook + commitlint enforcement, and a docs site generated from the repo at build time",
 		],
 		technologies: ["Claude Code", "MCP", "Agent Skills", "Shell"],
-		links: [
-			{
-				type: "Website",
-				href: "https://www.workbench.tejastn10.com",
-				icon: Icons.link(),
-			},
-			{
-				type: "Source",
-				href: "https://github.com/tejastn10/workbench",
-				icon: Icons.github(),
-			},
-		],
 	},
 
 	education: [

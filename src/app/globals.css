@@ -619,6 +619,29 @@ html.boot-measuring body :not(.boot-intro, .boot-intro *) {
 	}
 }
 
+/* ─── Workbench patch cables: a signal flows into the hub on hover ─ */
+.wb-cable {
+	stroke-dasharray: 5 4;
+	transition: stroke 0.3s ease-out;
+}
+
+.group:hover .wb-cable {
+	stroke: hsl(var(--foreground));
+	animation: wb-signal 0.7s linear infinite;
+}
+
+@keyframes wb-signal {
+	to {
+		stroke-dashoffset: -9;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.group:hover .wb-cable {
+		animation: none;
+	}
+}
+
 /* ─── Animation utilities ─────────────────────────────────────── */
 @utility animate-caret {
 	opacity: 1;
