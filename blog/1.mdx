@@ -28,9 +28,9 @@ node_modules/ .env
 
 You may use **yarn** or **npm** (I am using yarn here).
 
-yarn add <dependencies> for dependencies
+`yarn add <dependencies>` for dependencies
 
-yarn add -D <dependencies> for dev dependencies
+`yarn add -D <dependencies>` for dev dependencies
 
 NOTE: We might add more later on... and discuss them as we move along. Also, the version may be
 newer for you or some of the packages may be deprecated in the future. Also as we are using
@@ -39,7 +39,7 @@ typescript we require _type-definitions (@types)_ of all dependencies we have ad
 The dependencies shown below are the basic ones I think are required for the server to be up and
 running.
 
-```JSON
+```json
 "dependencies": {
     "colors": "^1.4.0",
     "cors": "^2.8.5",
@@ -61,7 +61,7 @@ Configuring TypeScript
 You might want to look at the official documentation providing more insights for configuring
 TypeScript and study more parameters available and use according to your needs.
 
-```JSON
+```json
 {
   "compilerOptions": {
     /* Basic Options */
@@ -129,7 +129,7 @@ app.listen(PORT, () =>
 
 Add the following to the _package.json_ file
 
-```JSON
+```json
 "scripts": {
     "watch-ts": "tsc -w",
     "server": "nodemon dist/app.js",
@@ -139,7 +139,7 @@ Add the following to the _package.json_ file
 
 Now run "_yarn run dev_ " to start our server and voila we have our server up and running.
 
-![Alt Text](https://dev-to-uploads.s3.amazonaws.com/i/hd131ohohpzmsp8e9npd.png)
+![Terminal output of yarn run dev with the Express server up and running](https://dev-to-uploads.s3.amazonaws.com/i/hd131ohohpzmsp8e9npd.png)
 
 You should see this as your output in the terminal and _dist/_ directory should appear in your
 project containing all the JavaScript code with ES6 syntax.
