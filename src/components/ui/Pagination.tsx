@@ -1,7 +1,5 @@
 import { type ComponentProps, forwardRef, type MouseEvent } from "react";
 
-import { type ButtonProps, buttonVariants } from "@/components/ui/Button";
-
 import { cx } from "@/utils/tailwind";
 
 import { Icons } from "../icons/Icons";
@@ -33,17 +31,19 @@ PaginationItem.displayName = "PaginationItem";
 
 type PaginationLinkProps = {
 	isActive?: boolean;
-} & Pick<ButtonProps, "size"> &
-	ComponentProps<"a">;
+	size?: "icon" | "default";
+} & ComponentProps<"a">;
 
+// ? Round page chips: the current page is filled with ink
 const PaginationLink = ({ className, isActive, size = "icon", ...props }: PaginationLinkProps) => (
 	<a
 		aria-current={isActive ? "page" : undefined}
 		className={cx(
-			buttonVariants({
-				variant: isActive ? "outline" : "ghost",
-				size,
-			}),
+			"inline-flex h-10 items-center justify-center rounded-full border font-mono text-sm transition-colors duration-200",
+			size === "icon" ? "w-10" : "px-4",
+			isActive
+				? "border-foreground bg-foreground text-background"
+				: "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
 			className
 		)}
 		{...props}
@@ -76,18 +76,6 @@ const PaginationNext = ({ className, ...props }: ComponentProps<typeof Paginatio
 	</PaginationLink>
 );
 PaginationNext.displayName = "PaginationNext";
-
-const PaginationEllipsis = ({ className, ...props }: ComponentProps<"span">) => (
-	<span
-		aria-hidden
-		className={cx("flex h-9 w-9 items-center justify-center", className)}
-		{...props}
-	>
-		<Icons.more className="h-4 w-4" />
-		<span className="sr-only">More pages</span>
-	</span>
-);
-PaginationEllipsis.displayName = "PaginationEllipsis";
 
 type PaginationControlsProps = {
 	page: number;
@@ -129,13 +117,4 @@ const PaginationControls = ({
 	);
 };
 
-export {
-	Pagination,
-	PaginationContent,
-	PaginationControls,
-	PaginationEllipsis,
-	PaginationItem,
-	PaginationLink,
-	PaginationNext,
-	PaginationPrevious,
-};
+export { PaginationControls };
