@@ -4,6 +4,7 @@ import { GeistPixelSquare } from "geist/font/pixel";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist_Mono, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { SiteFooter } from "@/containers/SiteFooter";
 import { TopNavbar } from "@/containers/TopNavbar";
 
 import { DATA } from "@/data/resume";
@@ -101,6 +102,7 @@ export default function RootLayout({
 				<ThemeProvider attribute="class" defaultTheme="light">
 					<TopNavbar />
 					<main className="min-h-[70vh] pt-24 pb-[clamp(4rem,9vw,8rem)]">{children}</main>
+					<SiteFooter />
 				</ThemeProvider>
 			</body>
 		</html>
