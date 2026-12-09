@@ -40,7 +40,7 @@ const cell = (tagName: string, value: string, properties = {}): ElementContent =
 });
 
 // ? Short custom elements keep the markup small (a post can have 10k+ code characters):
-// ? <x-c> one character, <x-w> one wide glyph (emoji), <x-s> a run of spaces sized by --n
+// ? <x-c> one character, <x-w> one wide glyph (emoji), <x-s> a run of spaces (or a tab) sized by --n
 const toCells = (children: ElementContent[]): ElementContent[] =>
 	children.flatMap((child): ElementContent[] => {
 		if (child.type === "element") {
@@ -64,7 +64,9 @@ const toCells = (children: ElementContent[]): ElementContent[] =>
 				continue;
 			}
 			flushSpaces();
-			if (segment === "\n") cells.push({ type: "text", value: segment });
+			// * A tab keeps the real character (so copy gives a tab) but takes four columns
+			if (segment === "\t") cells.push(cell("x-s", segment, { style: "--n:4" }));
+			else if (segment === "\n") cells.push({ type: "text", value: segment });
 			else cells.push(cell(wideGlyph.test(segment) ? "x-w" : "x-c", segment));
 		}
 		flushSpaces();
@@ -170,6 +172,25 @@ const rehypeArticle: Plugin<[RehypeArticleOptions], Root> = ({ siteUrl }) => {
 				node.properties.src = absolutise(node.properties.src) as string;
 				node.properties.loading = "lazy";
 				node.properties.decoding = "async";
+			}
+
+			// * Code sits in a framed block with a header strip (language left, copy button right), so
+			// * the button never covers the code or scrolls away with it
+			if (node.tagName === "pre" && parent && index !== undefined) {
+				const language = node.properties["data-language"] ?? node.properties.dataLanguage;
+				parent.children[index] = {
+					type: "element",
+					tagName: "div",
+					properties: {
+						className: ["code-block"],
+						dataLanguage:
+							typeof language === "string" && !/^(txt|plain(text)?)$/.test(language)
+								? language
+								: "text",
+					},
+					children: [node],
+				};
+				return "skip";
 			}
 
 			// * Wide tables scroll inside their own box instead of widening the page on mobile

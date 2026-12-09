@@ -15,6 +15,7 @@ import { unified } from "unified";
 import type { ReadingStatus } from "@/constants/book";
 import type { TECH } from "@/constants/data";
 import { DATA } from "@/data/resume";
+import { monochrome } from "@/utils/code-theme";
 import { rehypeArticle, rehypeCodeGrid, rehypeEmoji, type TocEntry } from "@/utils/rehype";
 
 // ? Mirrors the frontmatter actually used in blog/**/*.mdx
@@ -82,7 +83,7 @@ const processor = unified()
 		properties: { className: ["heading-anchor"], ariaLabel: "Link to this section" },
 	}) // Empty anchor, so it adds no text when the post is imported elsewhere
 	.use(rehypeShiki, {
-		themes: { light: "min-light", dark: "min-dark" },
+		theme: monochrome,
 		transformers: [
 			{
 				pre(node) {

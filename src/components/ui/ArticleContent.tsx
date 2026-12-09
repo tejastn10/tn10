@@ -16,12 +16,12 @@ const ArticleContent = ({ html, className }: ArticleContentProps) => {
 		const article = ref.current;
 		if (!article) return;
 
-		const blocks = article.querySelectorAll("pre");
+		// ? The button goes in the block's header strip (see rehypeArticle), outside the scrolling pre
+		const blocks = article.querySelectorAll<HTMLElement>(".code-block");
 
-		for (const pre of blocks) {
-			if (pre.querySelector(".copy-btn")) continue;
-
-			pre.style.position = "relative";
+		for (const block of blocks) {
+			const pre = block.querySelector("pre");
+			if (!pre || block.querySelector(".copy-btn")) continue;
 
 			const btn = document.createElement("button");
 			btn.className = "copy-btn";
@@ -33,16 +33,19 @@ const ArticleContent = ({ html, className }: ArticleContentProps) => {
 				const text = code?.innerText ?? pre.innerText;
 				try {
 					await navigator.clipboard.writeText(text);
-					btn.textContent = "copied!";
+					btn.textContent = "copied";
+					btn.dataset.state = "copied";
 				} catch {
 					btn.textContent = "failed";
+					btn.dataset.state = "failed";
 				}
 				setTimeout(() => {
 					btn.textContent = "copy";
+					delete btn.dataset.state;
 				}, CLIPBOARD_COPY_DELAY);
 			});
 
-			pre.appendChild(btn);
+			block.appendChild(btn);
 		}
 	}, [html]);
 
