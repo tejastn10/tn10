@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import { BsDatabaseX } from "react-icons/bs";
 import { FaAws } from "react-icons/fa6";
 import { GoContainer } from "react-icons/go";
 import { PiTreeStructure, PiWarehouse } from "react-icons/pi";
@@ -117,6 +118,23 @@ import { VscAzure } from "react-icons/vsc";
 import type { TECH } from "@/constants/data";
 
 export type IconProps = React.SVGProps<SVGSVGElement>;
+
+// ? Orca (stablyai) has no icon in react-icons: a one-colour take on its swoosh-and-fin mark
+const OrcaMark = (props?: IconProps) => (
+	<svg
+		viewBox="0 0 24 24"
+		width="1em"
+		height="1em"
+		fill="currentColor"
+		aria-hidden="true"
+		{...props}
+	>
+		<path d="M1.5 18.2c3.2-2.2 6.9-3.4 10.6-3.9l-.7 2.2c-3.3.3-6.6.9-9.9 1.7Z" />
+		<path d="M13.6 3.4l1.3.2-2.3 16.6-1.4.5Z" />
+		<path d="M12.9 13.3c3-2.9 6.6-4.4 10.1-4.5-2.4 1.3-5 3.5-7 6.6l-3.2 5 1-5.1Z" />
+		<ellipse cx="18" cy="7.3" rx="1.5" ry=".65" transform="rotate(-14 18 7.3)" />
+	</svg>
+);
 
 const Icons = {
 	// * UI Elements
@@ -258,6 +276,10 @@ const Icons = {
 
 	// * Version Control
 	git: (props?: IconProps) => <SiGit {...props} />,
+
+	// * Daily tools
+	orca: (props?: IconProps) => <OrcaMark {...props} />,
+	dbx: (props?: IconProps) => <BsDatabaseX {...props} />,
 
 	// * Misc
 	code: (props?: IconProps) => <RxCode {...props} />,

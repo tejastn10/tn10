@@ -164,7 +164,6 @@ export const DATA = {
 				{ icon: Icons.python(), name: "Python" },
 				{ icon: Icons.dart(), name: "Dart" },
 				{ icon: Icons.go(), name: "Go" },
-				{ icon: Icons.git(), name: "Git" },
 			],
 		},
 		{
@@ -208,7 +207,15 @@ export const DATA = {
 				{ icon: Icons.vercel(), name: "Vercel" },
 				{ icon: Icons.aws(), name: "AWS" },
 				{ icon: Icons.nginx(), name: "Nginx" },
-				{ icon: Icons.actions(), name: "Github Actions" },
+				{ icon: Icons.actions(), name: "GitHub Actions" },
+			],
+		},
+		{
+			label: "Daily drivers",
+			items: [
+				{ icon: Icons.orca(), name: "Orca" },
+				{ icon: Icons.dbx(), name: "DBX" },
+				{ icon: Icons.git(), name: "Git" },
 			],
 		},
 	],
