@@ -49,9 +49,11 @@ type PostSummary = Pick<Post, "slug"> &
 	> & {
 		description: string;
 		readingTime: number;
+		/** Articles: picks the cover design (see utils/cover) */
+		coverIndex: number;
 	};
 
-const toPostSummary = ({ slug, source, metadata }: Post): PostSummary => ({
+const toPostSummary = ({ slug, source, metadata, coverIndex }: Post): PostSummary => ({
 	slug,
 	title: metadata.title,
 	publishedAt: metadata.publishedAt,
@@ -61,6 +63,7 @@ const toPostSummary = ({ slug, source, metadata }: Post): PostSummary => ({
 	part: metadata.part,
 	description: getPostDescription({ metadata }) ?? "",
 	readingTime: calculateReadingTime(source),
+	coverIndex: coverIndex ?? 0,
 });
 
 export {

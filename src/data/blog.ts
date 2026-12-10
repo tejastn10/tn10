@@ -40,6 +40,8 @@ type Post = {
 	metadata: PostMetadata;
 	slug: string;
 	toc: TocEntry[];
+	/** Articles only: picks the cover design (the issue number), set by getBlogPosts */
+	coverIndex?: number;
 };
 
 type RenderedMarkdown = {
@@ -139,7 +141,9 @@ const getBlogPosts = cache(async (): Promise<Post[]> => {
 		})
 	);
 
-	return posts.filter((post): post is Post => post !== null);
+	return posts
+		.filter((post): post is Post => post !== null)
+		.map((post) => (/^\d+$/.test(post.slug) ? { ...post, coverIndex: Number(post.slug) } : post));
 });
 
 export {
