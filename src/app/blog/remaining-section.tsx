@@ -2,13 +2,12 @@
 
 import type { FC } from "react";
 
-import { BlurFade } from "@/components/animated/BlurFade";
-import { getLogo } from "@/components/icons/Icons";
+import { Reveal } from "@/components/animated/Reveal";
 import { Input } from "@/components/ui/Input";
 import { PaginationControls } from "@/components/ui/Pagination";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { POSTS_PER_PAGE } from "@/constants/blog";
-import { BLUR_FADE_DELAY } from "@/constants/ui";
-import { BlogCard } from "@/containers/BlogCard";
+import { PostCover } from "@/containers/PostCover";
 import { usePagedSearch } from "@/hooks/usePagedSearch";
 import type { PostSummary } from "@/utils/blog";
 
@@ -27,57 +26,37 @@ const RemainingSection: FC<RemainingSectionProps> = ({ remaining }) => {
 	);
 
 	return (
-		<>
-			<BlurFade delay={BLUR_FADE_DELAY * 8} className="border-t border-border pt-8 mt-8 block">
-				<span className="section-label">[ All ]</span>
-				<h2 className="font-bold text-3xl mb-8 tracking-tighter">Remaining Posts</h2>
-			</BlurFade>
+		<section className="pt-[clamp(4rem,9vw,7rem)]">
+			<SectionHead kicker="Archive" aside={`${remaining.length} more`} title="Everything *else.*" />
 
-			<BlurFade delay={BLUR_FADE_DELAY * 10} className="flex w-full items-center mb-8 gap-2">
-				<Input type="text" placeholder="Search posts..." value={search} onChange={onSearchChange} />
-			</BlurFade>
+			<Reveal className="mt-[clamp(1.75rem,4vw,2.5rem)] mb-4 max-w-md">
+				<Input
+					type="text"
+					placeholder="Search the archive…"
+					value={search}
+					onChange={onSearchChange}
+				/>
+			</Reveal>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 12}>
-				<div className="space-y-10">
-					{paginated.length > 0 ? (
-						paginated.map((post, id) => {
-							const Icon = getLogo(post.about);
-
-							return (
-								<div key={post.slug} className="relative pl-18 group">
-									<div className="absolute left-6 -translate-x-1/2 flex items-center justify-center w-10 h-10 bg-background border border-border transition-colors duration-300 group-hover:border-foreground/40">
-										<Icon className="text-muted-foreground transition-colors duration-300 group-hover:text-foreground" />
-									</div>
-
-									<BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05}>
-										<BlogCard
-											slug={post.slug}
-											title={post.title}
-											description={post.description}
-											publishedAt={post.publishedAt}
-											readingTime={post.readingTime}
-											readingStatus={post.readingStatus}
-										/>
-									</BlurFade>
-								</div>
-							);
-						})
-					) : (
-						<BlurFade delay={BLUR_FADE_DELAY * 12} className="col-span-1 md:col-span-2">
-							<p className="text-muted-foreground text-center py-8">
-								No remaining posts yet. Check back later!
-							</p>
-						</BlurFade>
-					)}
-				</div>
-			</BlurFade>
+			<div className="mt-4 grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
+				{paginated.length > 0 ? (
+					paginated.map((post, index) => <PostCover key={post.slug} post={post} index={index} />)
+				) : (
+					<p className="py-10 text-center text-muted-foreground md:col-span-2">
+						Nothing matches that. Try another word?
+					</p>
+				)}
+			</div>
 
 			{totalPages > 1 && (
-				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
-				</BlurFade>
+				<PaginationControls
+					page={page}
+					totalPages={totalPages}
+					onPageChange={goToPage}
+					className="mt-12"
+				/>
 			)}
-		</>
+		</section>
 	);
 };
 

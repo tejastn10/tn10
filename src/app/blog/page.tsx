@@ -1,18 +1,14 @@
 import Link from "next/link";
 import type { JSX } from "react";
-import { BentoCard, type BentoCardProps, BentoGrid } from "@/components/animated/BentoGrid";
-import { BlurFade } from "@/components/animated/BlurFade";
-import { BoxReveal } from "@/components/animated/BoxReveal";
 
-import { getLogo, Icons } from "@/components/icons/Icons";
-import { Button } from "@/components/ui/Button";
-import { BLUR_FADE_DELAY, BOX_REVEAL_DURATION } from "@/constants/ui";
-
+import { Reveal } from "@/components/animated/Reveal";
+import { Arrow } from "@/components/icons/Arrow";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { POST_SLICE_NUMBER } from "@/constants/values";
-import { NoteCard } from "@/containers/NoteCard";
+import { PostCover } from "@/containers/PostCover";
 import { getBlogPosts } from "@/data/blog";
-import { getIssueNumber, isNoteOrPaper, sortBlogPosts, toPostSummary } from "@/utils/blog";
-import { formatDate } from "@/utils/date";
+import { isNoteOrPaper, sortBlogPosts, toPostSummary } from "@/utils/blog";
 import { RemainingSection } from "./remaining-section";
 
 const NOTES_PREVIEW_COUNT = 2;
@@ -29,74 +25,61 @@ const BlogPage = async (): Promise<JSX.Element> => {
 	const posts = allPosts.filter((post) => !isNoteOrPaper(post.slug));
 	const notesAndPapers = allPosts.filter((post) => isNoteOrPaper(post.slug));
 
-	const recentPosts: BentoCardProps[] = posts.slice(0, POST_SLICE_NUMBER).map((post, index) => ({
-		variant: "post",
-		name: post.metadata.title,
-		className:
-			index % 4 === 0 || index % 4 === 3 ? "col-span-3 lg:col-span-2" : "col-span-3 lg:col-span-1",
-		Icon: getLogo(post.metadata.about),
-		meta: post.metadata.about,
-		date: formatDate(post.metadata.publishedAt, true),
-		issue: getIssueNumber(post.slug),
-		href: `/blog/${post.slug}`,
-		cta: "Read",
-	}));
-
+	const recentPosts = posts.slice(0, POST_SLICE_NUMBER).map(toPostSummary);
 	const remainingPosts = posts.slice(POST_SLICE_NUMBER).map(toPostSummary);
 
 	return (
-		<section>
-			<BlurFade delay={BLUR_FADE_DELAY}>
-				<BoxReveal duration={BOX_REVEAL_DURATION}>
-					<h1 className="font-bold text-6xl mb-4 tracking-tighter">{metadata.title}</h1>
-				</BoxReveal>
-				<BoxReveal duration={BOX_REVEAL_DURATION * 1.2}>
-					<h3 className="text-sm text-muted-foreground pb-6">{metadata.description}</h3>
-				</BoxReveal>
-			</BlurFade>
+		<div className="page">
+			<PageIntro
+				kicker="Blog"
+				aside={`${posts.length} articles · ${notesAndPapers.length} notes`}
+				title="Field *notes.*"
+				sub="Databases, runtimes, queues and the occasional outage: what I learned, written down while it's still fresh."
+			/>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 2}>
-				<span className="section-label">[ Recent ]</span>
-				<h2 className="font-bold text-3xl mb-4 tracking-tighter">Recent Posts</h2>
-			</BlurFade>
-
-			<BlurFade delay={BLUR_FADE_DELAY * 4}>
-				<BentoGrid className="auto-rows-[14rem]">
-					{recentPosts.map((post) => (
-						<BentoCard key={post.href} {...post} />
+			<section>
+				<Reveal y={10} className="kicker label border-t border-border pt-3">
+					<span>Latest</span>
+					<a href="/blog/rss.xml" className="transition-colors hover:text-foreground">
+						RSS ↗
+					</a>
+				</Reveal>
+				<div className="mt-[clamp(1.5rem,4vw,2.5rem)] grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
+					{recentPosts.map((post, index) => (
+						<Reveal key={post.slug} delay={(index % 2) * 0.12}>
+							<PostCover post={post} index={index} />
+						</Reveal>
 					))}
-				</BentoGrid>
-			</BlurFade>
+				</div>
+			</section>
 
 			{notesAndPapers.length > 0 && (
-				<BlurFade delay={BLUR_FADE_DELAY * 6} className="border-t border-border pt-8 mt-8 block">
-					<div className="flex items-end justify-between mb-8 gap-4">
-						<div>
-							<span className="section-label">[ Notes & Papers ]</span>
-							<h2 className="font-bold text-3xl tracking-tighter">Book Notes & Research Papers</h2>
-						</div>
-						<Button variant="outline" size="sm" asChild className="shrink-0 group/cta">
-							<Link href="/blog/notes-and-papers">
-								View All
-								<span className="transition-transform duration-200 group-hover/cta:translate-x-1 inline-block">
-									{Icons.chevron()}
-								</span>
-							</Link>
-						</Button>
-					</div>
-
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
+				<section className="pt-[clamp(4rem,9vw,7rem)]">
+					<SectionHead
+						kicker="Notes & papers"
+						aside={`${notesAndPapers.length} entries`}
+						title="Books and *papers.*"
+					/>
+					<div className="mt-[clamp(2rem,5vw,3rem)] grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
 						{notesAndPapers.slice(0, NOTES_PREVIEW_COUNT).map((post, index) => (
-							<BlurFade key={post.slug} delay={BLUR_FADE_DELAY * 7 + index * 0.05}>
-								<NoteCard {...toPostSummary(post)} />
-							</BlurFade>
+							<Reveal key={post.slug} delay={index * 0.1}>
+								<PostCover post={toPostSummary(post)} index={index} />
+							</Reveal>
 						))}
 					</div>
-				</BlurFade>
+					<Reveal className="mt-8">
+						<Link href="/blog/notes-and-papers" className="pill ghost">
+							All notes &amp; papers
+							<span className="disc">
+								<Arrow />
+							</span>
+						</Link>
+					</Reveal>
+				</section>
 			)}
 
 			<RemainingSection remaining={remainingPosts} />
-		</section>
+		</div>
 	);
 };
 
