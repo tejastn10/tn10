@@ -1,11 +1,9 @@
 import type { JSX } from "react";
-import { BlurFade } from "@/components/animated/BlurFade";
-import { BoxReveal } from "@/components/animated/BoxReveal";
 
-import { BLUR_FADE_DELAY, BOX_REVEAL_DURATION } from "@/constants/ui";
-
+import { Reveal } from "@/components/animated/Reveal";
+import { PageIntro } from "@/components/ui/PageIntro";
 import { POST_SLICE_NUMBER } from "@/constants/values";
-import { NoteCard } from "@/containers/NoteCard";
+import { PostCover } from "@/containers/PostCover";
 import { getBlogPosts } from "@/data/blog";
 import { isNoteOrPaper, sortBlogPosts, toPostSummary } from "@/utils/blog";
 import { NotesRemainingSection } from "./remaining-section";
@@ -23,43 +21,37 @@ const NotesAndPapersPage = async (): Promise<JSX.Element> => {
 		.map(toPostSummary);
 
 	const featuredPosts = posts.slice(0, POST_SLICE_NUMBER);
-
 	const remainingPosts = posts.slice(POST_SLICE_NUMBER);
 
 	return (
-		<section>
-			<BlurFade delay={BLUR_FADE_DELAY}>
-				<BoxReveal duration={BOX_REVEAL_DURATION}>
-					<h1 className="font-bold text-6xl mb-4 tracking-tighter">{metadata.title}</h1>
-				</BoxReveal>
-				<BoxReveal duration={BOX_REVEAL_DURATION * 1.2}>
-					<h3 className="text-sm text-muted-foreground pb-6">{metadata.description}</h3>
-				</BoxReveal>
-			</BlurFade>
+		<div className="page">
+			<PageIntro
+				kicker="Blog / Notes & papers"
+				aside={`${posts.length} entries`}
+				title="Read, then *written up.*"
+				sub={metadata.description}
+			/>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 2}>
-				<span className="section-label">[ Featured ]</span>
-				<h2 className="font-bold text-3xl mb-4 tracking-tighter">Featured</h2>
-			</BlurFade>
+			<Reveal y={10} className="kicker label border-t border-border pt-3">
+				<span>Latest</span>
+			</Reveal>
 
 			{featuredPosts.length > 0 ? (
-				<BlurFade delay={BLUR_FADE_DELAY * 4}>
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
-						{featuredPosts.map((post) => (
-							<NoteCard key={post.slug} {...post} />
-						))}
-					</div>
-				</BlurFade>
+				<div className="mt-[clamp(1.5rem,4vw,2.5rem)] grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
+					{featuredPosts.map((post, index) => (
+						<Reveal key={post.slug} delay={(index % 2) * 0.12}>
+							<PostCover post={post} index={index} />
+						</Reveal>
+					))}
+				</div>
 			) : (
-				<BlurFade delay={BLUR_FADE_DELAY * 4}>
-					<p className="text-muted-foreground text-center py-8">
-						No notes or papers yet. Check back later!
-					</p>
-				</BlurFade>
+				<p className="py-10 text-center text-muted-foreground">
+					No notes or papers yet. Check back later!
+				</p>
 			)}
 
 			{remainingPosts.length > 0 && <NotesRemainingSection remaining={remainingPosts} />}
-		</section>
+		</div>
 	);
 };
 
