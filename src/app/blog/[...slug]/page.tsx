@@ -68,6 +68,8 @@ export const generateMetadata = async ({ params }: BlogProps): Promise<Metadata 
 			images: [
 				{
 					url: ogImage,
+					width: 1200,
+					height: 630,
 					alt: title,
 				},
 			],
@@ -113,7 +115,7 @@ const Blog = async ({ params }: BlogProps): Promise<JSX.Element> => {
 	};
 
 	return (
-		<section className="relative pb-16">
+		<section className="page-narrow relative">
 			<ScrollProgress />
 
 			<script
@@ -146,10 +148,7 @@ const Blog = async ({ params }: BlogProps): Promise<JSX.Element> => {
 			)}
 
 			<BlurFade delay={BLUR_FADE_DELAY * 4}>
-				<ArticleContent
-					html={post.source}
-					className="prose dark:prose-invert leading-[1.5] w-full max-w-none"
-				/>
+				<ArticleContent html={post.source} className="prose w-full max-w-none" />
 			</BlurFade>
 		</section>
 	);
