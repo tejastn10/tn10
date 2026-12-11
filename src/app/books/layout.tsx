@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
+// ? The easter-egg shelf keeps its own cream page whatever the site theme is
 export default function BooksLayout({ children }: { children: ReactNode }) {
 	return (
-		<div className="book-theme text-foreground bg-background" style={{ minHeight: "100vh" }}>
-			{/* Full-bleed paper background, covers area outside constrained body column */}
-			<div className="fixed inset-0 -z-10" style={{ backgroundColor: "hsl(38, 28%, 92%)" }} />
-			{children}
+		<div className="book-theme bg-background text-foreground">
+			{/* Full-bleed paper behind the header and the column */}
+			<div className="book-theme fixed inset-0 -z-10 bg-background" />
+			<div className="page-mid">{children}</div>
 		</div>
 	);
 }

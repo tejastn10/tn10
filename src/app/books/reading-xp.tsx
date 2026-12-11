@@ -39,10 +39,10 @@ const Shelf = ({ year, books, rowDelay }: ShelfProps) => {
 
 	return (
 		<div>
-			<div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-xs">
+			<div className="label mb-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 				<span className="flex items-baseline gap-2">
 					<span className="text-muted-foreground tabular-nums">{year}</span>
-					<span className="font-bold tabular-nums">
+					<span className="font-bold text-foreground tabular-nums">
 						{books.length >= GOAL ? books.length : `${books.length} / ${GOAL}`}
 					</span>
 					<span className="text-muted-foreground">{statusFor(books.length)}</span>
@@ -80,7 +80,7 @@ const Shelf = ({ year, books, rowDelay }: ShelfProps) => {
 								onMouseEnter={() => setActive(book)}
 								onFocus={() => setActive(book)}
 								className={cx(
-									"flex w-full flex-col justify-between bg-foreground/75 py-1.5 transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-foreground focus-visible:-translate-y-1 focus-visible:bg-foreground",
+									"flex w-full flex-col justify-between rounded-t-[3px] bg-foreground/75 py-1.5 transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:bg-foreground focus-visible:-translate-y-1 focus-visible:bg-foreground",
 									SPINE_HEIGHT[hash % SPINE_HEIGHT.length]
 								)}
 							>
@@ -95,14 +95,14 @@ const Shelf = ({ year, books, rowDelay }: ShelfProps) => {
 					<motion.li
 						key={`slot-${i}`}
 						aria-hidden="true"
-						className="h-12 w-2.5 border border-dashed border-border sm:w-3"
+						className="h-12 w-2.5 rounded-t-[3px] border border-dashed border-border sm:w-3"
 						variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
 						transition={{ duration: 0.15 }}
 					/>
 				))}
 			</motion.ul>
 			{/* The ledge */}
-			<div aria-hidden="true" className="h-1 border-t-2 border-border" />
+			<div aria-hidden="true" className="h-1.5 rounded-full bg-border" />
 		</div>
 	);
 };
@@ -120,7 +120,7 @@ export const ReadingXP = ({
 	currentYear,
 	currentYearBooks,
 }: ReadingXPProps) => (
-	<div className="mt-3 space-y-6">
+	<div className="mt-4 space-y-8">
 		<Shelf year={currentYear} books={currentYearBooks} rowDelay={0} />
 		<Shelf year={lastYear} books={lastYearBooks} rowDelay={0.4} />
 	</div>

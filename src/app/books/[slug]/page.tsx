@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { JSX } from "react";
 
@@ -18,6 +19,28 @@ export const generateStaticParams = async (): Promise<{ slug: string }[]> => {
 	return books.map((book) => ({ slug: book.slug }));
 };
 
+export const generateMetadata = async ({ params }: BookProps): Promise<Metadata | undefined> => {
+	const book = await getBook((await params).slug);
+	if (!book) {
+		return undefined;
+	}
+
+	const { title, author, description } = book.metadata;
+	const url = `/books/${book.slug}`;
+	return {
+		title: `${title} by ${author}`,
+		description,
+		alternates: { canonical: url },
+		// ? A page's openGraph replaces the layout's whole object, so the site image is repeated here
+		openGraph: {
+			title: `${title} by ${author}`,
+			description,
+			url,
+			images: [{ url: "/og", width: 1200, height: 630, alt: title }],
+		},
+	};
+};
+
 const Book = async ({ params }: BookProps): Promise<JSX.Element> => {
 	const slug = (await params).slug;
 	const book = await getBook(slug);
@@ -33,45 +56,52 @@ const Book = async ({ params }: BookProps): Promise<JSX.Element> => {
 	const formattedFinishedDate = finishedOn ? formatShortDate(finishedOn) : null;
 
 	return (
-		<section className="relative pb-16">
-			{/* A hardcover: ridged spine, page edges and a status ribbon, matching BookCard */}
-			<BlurFade delay={BLUR_FADE_DELAY}>
-				<header className="relative mt-4 mb-8 pt-6 pr-2 sm:mt-0">
+		<section className="relative">
+			{/* A hardcover: banded spine, page edges and a status ribbon, like the book on its card */}
+			<BlurFade delay={BLUR_FADE_DELAY} inView={false}>
+				<header className="relative mt-[clamp(1rem,3vw,2.5rem)] mb-10 pt-7 pr-2.5">
 					<span
 						aria-hidden="true"
-						className="absolute top-[calc(1.5rem+8px)] right-0 bottom-2 left-5 border border-border bg-background bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_2px,hsl(var(--border))_2px,hsl(var(--border))_3px)]"
+						className="absolute top-[calc(1.75rem+9px)] right-0 bottom-2.5 left-6 rounded-r-card border border-border bg-background bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_2px,hsl(var(--border))_2px,hsl(var(--border))_3px)]"
 					/>
 					<span
 						aria-hidden="true"
 						className={cx(
-							"absolute top-0 right-12 z-[5] h-16 w-4 [clip-path:polygon(0_0,50%_6px,100%_0,100%_100%,0_100%)]",
+							"absolute top-0 right-14 z-[5] h-20 w-5 [clip-path:polygon(0_0,50%_7px,100%_0,100%_100%,0_100%)]",
 							READING_STATUS_RIBBON[readingStatus]
 						)}
 					/>
 
-					<div className="relative z-10 flex border border-border bg-card">
-						<span aria-hidden="true" className="relative w-4 shrink-0 border-r border-border">
-							{["top-3", "top-4", "bottom-3", "bottom-4"].map((ridge) => (
-								<span key={ridge} className={cx("absolute inset-x-0 h-px bg-border", ridge)} />
+					<div className="relative z-10 flex overflow-hidden rounded-l-md rounded-r-card border border-border bg-card">
+						<span
+							aria-hidden="true"
+							className="relative w-5 shrink-0 border-r border-border bg-tone"
+						>
+							{["top-3", "top-4", "bottom-3", "bottom-4"].map((band) => (
+								<span key={band} className={cx("absolute inset-x-0 h-px bg-foreground/25", band)} />
 							))}
 						</span>
 
-						<div className="flex-1 p-6 pr-10">
-							<p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-								{category}
-							</p>
-							<h1 className="mt-3 max-w-[650px] text-4xl font-bold tracking-tighter">{title}</h1>
-							<p className="mt-2 font-mono text-xs tracking-wide text-muted-foreground">
-								by {author}
-							</p>
+						<div className="flex-1 p-[clamp(1.4rem,4vw,2.75rem)] pr-12">
+							<p className="label">{category}</p>
+							<h1 className="display mt-3 max-w-[18ch] text-[clamp(2.4rem,6vw,4.25rem)]">
+								{title}
+							</h1>
+							<p className="mt-3 text-lg text-muted-foreground">by {author}</p>
 
-							<div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
-								<span className={cx(readingStatus === "completed" && "text-foreground")}>
+							<div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+								<span
+									className={cx(
+										"tag",
+										readingStatus === "completed" &&
+											"border-foreground bg-foreground text-background"
+									)}
+								>
 									{readingStatus === "reading"
-										? "Currently Reading"
+										? "Currently reading"
 										: READING_STATUS_LABEL[readingStatus]}
 								</span>
-								<span className="flex items-center gap-4">
+								<span className="label flex flex-wrap items-center gap-4">
 									{publishedDate && (
 										<span className="inline-flex items-center gap-1.5">
 											<Icons.calendar className="size-3" /> {publishedDate}
@@ -90,14 +120,14 @@ const Book = async ({ params }: BookProps): Promise<JSX.Element> => {
 			</BlurFade>
 
 			{description && (
-				<BlurFade delay={BLUR_FADE_DELAY * 3.5}>
-					<p className="text-sm text-muted-foreground mb-8 leading-relaxed">{description}</p>
+				<BlurFade delay={BLUR_FADE_DELAY * 3}>
+					<p className="lead mb-10 max-w-[32em] text-muted-foreground">{description}</p>
 				</BlurFade>
 			)}
 
 			<BlurFade delay={BLUR_FADE_DELAY * 4}>
 				<article
-					className="prose max-w-none leading-[1.5] w-full"
+					className="prose w-full max-w-none"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: Safe compiled MDX content
 					dangerouslySetInnerHTML={{ __html: source }}
 				/>
