@@ -2,11 +2,11 @@
 
 import type { FC } from "react";
 
-import { BlurFade } from "@/components/animated/BlurFade";
+import { Reveal } from "@/components/animated/Reveal";
 import { Input } from "@/components/ui/Input";
 import { PaginationControls } from "@/components/ui/Pagination";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { BOOKS_PER_PAGE } from "@/constants/book";
-import { BLUR_FADE_DELAY } from "@/constants/ui";
 import { BookCard, type BookCardProps } from "@/containers/BookCard";
 import { usePagedSearch } from "@/hooks/usePagedSearch";
 
@@ -24,38 +24,40 @@ const CompletedSection: FC<CompletedSectionProps> = ({ completed }) => {
 	);
 
 	return (
-		<>
-			<BlurFade delay={BLUR_FADE_DELAY * 8} className="border-t border-border pt-8 mt-8 block">
-				<span className="section-label">[ Completed ]</span>
-				<h2 className="font-bold text-3xl mb-8 tracking-tighter">Completed Books</h2>
-			</BlurFade>
+		<section className="pt-[clamp(4rem,9vw,7rem)]">
+			<SectionHead
+				kicker="Completed"
+				aside={`${completed.length}`}
+				title="Read *cover to cover.*"
+			/>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 10} className="flex w-full items-center mb-8 gap-2">
-				<Input type="text" placeholder="Search books..." value={search} onChange={onSearchChange} />
-			</BlurFade>
+			<Reveal className="mt-[clamp(1.75rem,4vw,2.5rem)] mb-8 max-w-md">
+				<Input type="text" placeholder="Search books…" value={search} onChange={onSearchChange} />
+			</Reveal>
 
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+			<div className="grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
 				{paginated.length > 0 ? (
 					paginated.map((book, index) => (
-						<BlurFade key={book.slug} delay={BLUR_FADE_DELAY * 12 + index * 0.05}>
-							<BookCard {...book} />
-						</BlurFade>
+						<Reveal key={book.slug} delay={(index % 2) * 0.08} className="h-full">
+							<BookCard {...book} index={index} />
+						</Reveal>
 					))
 				) : (
-					<BlurFade delay={BLUR_FADE_DELAY * 12} className="col-span-1 md:col-span-2">
-						<p className="text-muted-foreground text-center py-8">
-							No completed books yet. Check back later!
-						</p>
-					</BlurFade>
+					<p className="py-10 text-center text-muted-foreground md:col-span-2">
+						Nothing matches that. Try another word?
+					</p>
 				)}
 			</div>
 
 			{totalPages > 1 && (
-				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
-				</BlurFade>
+				<PaginationControls
+					page={page}
+					totalPages={totalPages}
+					onPageChange={goToPage}
+					className="mt-8"
+				/>
 			)}
-		</>
+		</section>
 	);
 };
 

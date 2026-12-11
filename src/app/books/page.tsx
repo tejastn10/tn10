@@ -1,7 +1,8 @@
 import type { JSX } from "react";
 
-import { BlurFade } from "@/components/animated/BlurFade";
-import { BLUR_FADE_DELAY } from "@/constants/ui";
+import { Reveal } from "@/components/animated/Reveal";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { BookCard } from "@/containers/BookCard";
 import { getBooks } from "@/data/book";
 import { CompletedSection } from "./completed-section";
@@ -53,68 +54,64 @@ const BooksPage = async (): Promise<JSX.Element> => {
 			.map(({ slug, title, author, finishedOn }) => ({ slug, title, author, finishedOn }));
 
 	return (
-		<section className="relative">
-			<BlurFade delay={BLUR_FADE_DELAY}>
-				<h1 className="font-bold text-6xl mb-4 tracking-tighter">{metadata.title}</h1>
-				<h3 className="text-sm text-muted-foreground pb-6">{metadata.description}</h3>
-			</BlurFade>
+		<div>
+			<PageIntro
+				kicker="Books · psst"
+				aside={`${completed.length} finished`}
+				title="A quiet *shelf.*"
+				sub={metadata.description}
+			/>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 1.5}>
-				<div className="pb-8">
-					<span className="section-label">[ Reading Progress ]</span>
-					<ReadingXP
-						lastYear={lastYear}
-						lastYearBooks={shelfFor(lastYear)}
-						currentYear={currentYear}
-						currentYearBooks={shelfFor(currentYear)}
-					/>
-				</div>
-			</BlurFade>
+			<Reveal>
+				<p className="label border-t border-border pt-3">Reading progress</p>
+				<ReadingXP
+					lastYear={lastYear}
+					lastYearBooks={shelfFor(lastYear)}
+					currentYear={currentYear}
+					currentYearBooks={shelfFor(currentYear)}
+				/>
+			</Reveal>
 
-			<BlurFade delay={BLUR_FADE_DELAY * 2}>
-				<span className="section-label">[ Now ]</span>
-				<h2 className="font-bold text-3xl mb-8 tracking-tighter">Currently Reading</h2>
-			</BlurFade>
-
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-				{currentlyReading.length > 0 ? (
-					currentlyReading.map((book, index) => (
-						<BlurFade key={book.slug} delay={BLUR_FADE_DELAY * 4 + index * 0.05}>
-							<BookCard {...book} />
-						</BlurFade>
-					))
-				) : (
-					<BlurFade delay={BLUR_FADE_DELAY * 4}>
-						<p className="text-muted-foreground text-center py-8">
+			<section className="pt-[clamp(4rem,9vw,7rem)]">
+				<SectionHead
+					kicker="Now"
+					aside={`${currentlyReading.length}`}
+					title="On the *nightstand.*"
+				/>
+				<div className="mt-[clamp(1.75rem,4vw,2.5rem)] grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
+					{currentlyReading.length > 0 ? (
+						currentlyReading.map((book, index) => (
+							<Reveal key={book.slug} delay={(index % 2) * 0.1} className="h-full">
+								<BookCard {...book} index={index} />
+							</Reveal>
+						))
+					) : (
+						<p className="py-10 text-center text-muted-foreground md:col-span-2">
 							I'm not currently reading any books. Check back later!
 						</p>
-					</BlurFade>
-				)}
-			</div>
+					)}
+				</div>
+			</section>
 
 			<CompletedSection completed={completed} />
 
-			<BlurFade delay={BLUR_FADE_DELAY * 18} className="mt-12 block">
-				<span className="section-label">[ Up Next ]</span>
-				<h2 className="font-bold text-3xl mb-8 tracking-tighter">Reading List</h2>
-			</BlurFade>
-
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-				{toRead.length > 0 ? (
-					toRead.map((book, index) => (
-						<BlurFade key={book.slug} delay={BLUR_FADE_DELAY * 20 + index * 0.05}>
-							<BookCard {...book} />
-						</BlurFade>
-					))
-				) : (
-					<BlurFade delay={BLUR_FADE_DELAY * 18}>
-						<p className="text-muted-foreground text-center py-8">
+			<section className="pt-[clamp(4rem,9vw,7rem)]">
+				<SectionHead kicker="Up next" aside={`${toRead.length}`} title="The *pile.*" />
+				<div className="mt-[clamp(1.75rem,4vw,2.5rem)] grid grid-cols-1 gap-x-[clamp(1rem,3vw,2rem)] gap-y-[clamp(2.25rem,5vw,4rem)] md:grid-cols-2">
+					{toRead.length > 0 ? (
+						toRead.map((book, index) => (
+							<Reveal key={book.slug} delay={(index % 2) * 0.1} className="h-full">
+								<BookCard {...book} index={index} />
+							</Reveal>
+						))
+					) : (
+						<p className="py-10 text-center text-muted-foreground md:col-span-2">
 							No books in the reading list. Check back later!
 						</p>
-					</BlurFade>
-				)}
-			</div>
-		</section>
+					)}
+				</div>
+			</section>
+		</div>
 	);
 };
 
