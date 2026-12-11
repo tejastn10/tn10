@@ -35,10 +35,11 @@ const formatPart = (part?: number): string | undefined =>
 const getPostDescription = ({ metadata }: Pick<Post, "metadata">): string | undefined =>
 	(metadata.description ?? metadata.summary)?.replace(/\s+/g, " ").trim();
 
-const getPostImage = (post: Post): string =>
-	post.metadata.image
-		? `${DATA.url}${post.metadata.image}`
-		: `${DATA.url}/og?title=${encodeURIComponent(post.metadata.title)}`;
+// ? Articles share their generated cover; notes and papers use the site's card
+const getPostImage = (post: Post): string => {
+	if (post.metadata.image) return `${DATA.url}${post.metadata.image}`;
+	return getPostKind(post.slug) === "article" ? `${DATA.url}/og/${post.slug}` : `${DATA.url}/og`;
+};
 
 // ? What a post card needs. Client list sections get this instead of a Post, so the rendered
 // ? HTML of every article isn't serialized into the page
