@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { FC } from "react";
 import { Icons } from "@/components/icons/Icons";
 
-import { Badge } from "@/components/ui/Badge";
 import { cx } from "@/utils/tailwind";
 
 type TemplateCardProps = {
@@ -47,8 +46,8 @@ const TemplateCard: FC<TemplateCardProps> = ({ href, title, tags, description, c
 				/>
 			))}
 
-			<div className="flex flex-1 flex-col border border-dashed border-border bg-card p-4 transition-colors duration-300 group-hover:border-solid group-hover:border-foreground/40">
-				<div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+			<div className="flex flex-1 flex-col rounded-xl border border-dashed border-border bg-card p-5 transition-colors duration-300 group-hover:border-solid group-hover:border-foreground">
+				<div className="label flex items-center justify-between">
 					<span className="flex items-center gap-1.5">
 						<span className="size-3">{Icons.template()}</span> Template
 					</span>
@@ -57,23 +56,19 @@ const TemplateCard: FC<TemplateCardProps> = ({ href, title, tags, description, c
 					</span>
 				</div>
 
-				<h3 className="mt-3 truncate text-base font-medium tracking-tight text-foreground">
+				<h3 className="mt-3 truncate font-display text-xl font-extrabold tracking-[-0.04em] text-foreground">
 					{title}
 				</h3>
-				<p className="flex-1 pt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
+				<p className="flex-1 pt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>
 
 				{tags && tags.length > 0 && (
 					<div className="mt-4 flex flex-wrap gap-1">
 						{tags.slice(0, 3).map((tag) => (
-							<Badge className="px-1.5 py-0.5 text-[10px]" variant="outline" key={tag}>
+							<span className="tag" key={tag}>
 								{tag}
-							</Badge>
-						))}
-						{tags.length > 3 && (
-							<span className="self-center font-mono text-[10px] text-muted-foreground">
-								+{tags.length - 3}
 							</span>
-						)}
+						))}
+						{tags.length > 3 && <span className="label self-center">+{tags.length - 3}</span>}
 					</div>
 				)}
 			</div>

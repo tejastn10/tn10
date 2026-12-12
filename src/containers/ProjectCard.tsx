@@ -1,19 +1,7 @@
-"use client";
+import type { FC } from "react";
 
-import Link from "next/link";
-import { type FC, useState } from "react";
-
-import { GlowingText } from "@/components/animated/GlowingText";
-import { Icons } from "@/components/icons/Icons";
-import { Badge } from "@/components/ui/Badge";
-import {
-	CardContent,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/Card";
-import { CLIPBOARD_COPY_DELAY } from "@/constants/ui";
+import { Arrow } from "@/components/icons/Arrow";
+import { CopyCommand } from "@/components/ui/CopyCommand";
 import { slugify } from "@/utils/slug";
 import { cx } from "@/utils/tailwind";
 
@@ -32,161 +20,100 @@ type ProjectProps = {
 	className?: string;
 };
 
+// ? A small window: path in the title bar, the purpose as a prompt, the name big, links as chips.
+// ? A "Curl" link becomes a copyable command line instead of a chip.
 const ProjectCard: FC<ProjectProps> = ({
 	href,
 	tags,
-	link,
 	title,
 	links,
 	purpose,
 	className,
 	description,
 }) => {
-	const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-
-	const copyToClipboard = (link: { href: string }, index: number) => {
-		if (link.href) {
-			navigator.clipboard.writeText(link.href);
-			setCopiedIndex(index);
-			setTimeout(() => setCopiedIndex(null), CLIPBOARD_COPY_DELAY);
-		}
-	};
-
-	const slug = slugify(title);
-
-	// ? A terminal window: title bar with pixel lights and a path, the purpose as a prompt
 	return (
 		<div
 			className={cx(
-				"group relative flex h-full flex-col border border-border bg-card transition-colors duration-300 hover:border-foreground/40",
+				"group relative flex h-full flex-col overflow-hidden rounded-card border border-border bg-card transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-foreground",
 				className
 			)}
 		>
-			<div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
-				<span className="flex gap-1" aria-hidden="true">
-					{[0, 1, 2].map((light) => (
-						<span
-							key={light}
-							className="size-1.5 bg-border transition-colors duration-300 group-hover:bg-foreground"
-							style={{ transitionDelay: `${light * 80}ms` }}
-						/>
-					))}
-				</span>
-				<span className="truncate font-mono text-[10px] tracking-[0.08em] text-muted-foreground">
-					~/projects/{slug}
+			<div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
+				{[0, 1, 2].map((light) => (
+					<i
+						key={light}
+						className="size-2 rounded-full bg-border transition-colors duration-300 group-hover:bg-foreground"
+						style={{ transitionDelay: `${light * 80}ms` }}
+					/>
+				))}
+				<span className="label ml-2 truncate normal-case tracking-[0.02em]">
+					~/projects/{slugify(title)}
 				</span>
 			</div>
 
-			<div className="flex flex-1 flex-col space-y-3 p-5">
-				<CardHeader className="px-0">
-					<div className="space-y-1.5">
-						<CardTitle className="mt-1 text-base font-semibold text-foreground">
-							{href ? (
-								<Link
-									target="_blank"
-									href={href}
-									rel="noopener noreferrer"
-									className="after:absolute after:inset-0"
-								>
-									{title}
-								</Link>
-							) : (
-								title
-							)}
-						</CardTitle>
-						<p className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-							<span className="text-foreground">$</span>
-							<GlowingText text={purpose} className="truncate tracking-wide" />
-							<span
-								aria-hidden="true"
-								className="h-3 w-1.5 shrink-0 bg-foreground opacity-0 group-hover:animate-caret"
-							/>
-						</p>
-						<div className="hidden font-mono text-xs underline print:visible">
-							{link?.replace("https://", "").replace("www.", "").replace("/", "")}
-						</div>
-						<CardDescription className="text-xs text-muted-foreground py-1 leading-relaxed">
-							{description}
-						</CardDescription>
-					</div>
-				</CardHeader>
+			<div className="flex flex-1 flex-col p-5">
+				<p className="label flex items-center gap-1.5">
+					<span className="text-foreground">$</span>
+					<span className="truncate">{purpose}</span>
+					<span
+						aria-hidden="true"
+						className="h-3 w-1.5 shrink-0 bg-foreground opacity-0 group-hover:opacity-100 group-hover:animate-caret"
+					/>
+				</p>
 
-				<CardContent className="mt-auto flex flex-col px-0">
-					{tags && tags.length > 0 && (
-						<div className="flex flex-wrap gap-1">
-							{tags.map((tag) => (
-								<Badge className="px-2 py-0.5 text-[10px]" variant="outline" key={tag}>
-									{tag}
-								</Badge>
-							))}
-						</div>
+				<h3 className="display mt-3 text-[clamp(1.6rem,3vw,2.1rem)]">
+					{href ? (
+						<a
+							target="_blank"
+							href={href}
+							rel="noopener noreferrer"
+							className="after:absolute after:inset-0"
+						>
+							{title}
+						</a>
+					) : (
+						title
 					)}
-				</CardContent>
+				</h3>
 
-				<CardFooter className="relative z-10 px-0 pb-0 pt-4">
-					{links && links.length > 0 && (
-						<div className="flex flex-row flex-wrap items-start gap-1">
-							{links.map((link, idx) => {
-								if (link?.href && link?.type === "Curl") {
-									return (
-										<Badge
-											key={link.href}
-											className="relative flex items-center gap-2 px-3 py-1 text-xs cursor-pointer transition-all duration-300 overflow-hidden"
-											onClick={() => copyToClipboard(link, idx)}
-										>
-											<span
-												className={cx(
-													"transition-all duration-300",
-													copiedIndex === idx
-														? "opacity-0 -translate-x-2"
-														: "opacity-100 translate-x-0"
-												)}
-											>
-												{link.icon}
-											</span>
-											<span
-												className={cx(
-													"transition-all duration-300",
-													copiedIndex === idx ? "-translate-x-3" : "translate-x-0"
-												)}
-											>
-												{link.type}
-											</span>
-											<span
-												className={cx(
-													"absolute right-2 transition-all duration-300",
-													copiedIndex === idx
-														? "opacity-100 scale-100 translate-x-0"
-														: "opacity-0 scale-90 translate-x-2"
-												)}
-											>
-												{Icons.check()}
-											</span>
-										</Badge>
-									);
-								}
+				<p className="mt-2.5 flex-1 text-[0.95rem] text-muted-foreground">{description}</p>
 
-								return link?.href ? (
-									<Link key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-										<Badge className="flex gap-2 px-3 py-1 text-xs">
-											{link.icon}
-											{link.type}
-										</Badge>
-									</Link>
-								) : (
-									<Badge
-										key={link.href || link.type}
-										className="flex gap-2 px-3 py-1 text-xs"
-										noHover
+				{tags.length > 0 && (
+					<div className="mt-5 flex flex-wrap gap-1.5">
+						{tags.map((tag) => (
+							<span key={tag} className="tag">
+								{tag}
+							</span>
+						))}
+					</div>
+				)}
+
+				{links && links.length > 0 && (
+					<div className="relative z-10 mt-4 grid gap-3 border-t border-border pt-4">
+						{links
+							.filter((link) => link.type === "Curl")
+							.map((link) => (
+								<CopyCommand key={link.href} command={link.href} />
+							))}
+						<div className="flex flex-wrap gap-2">
+							{links
+								.filter((link) => link.type !== "Curl")
+								.map((link) => (
+									<a
+										key={link.href}
+										href={link.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="chip group/link [&_svg]:size-3.5"
 									>
 										{link.icon}
 										{link.type}
-									</Badge>
-								);
-							})}
+										<Arrow className="size-3 opacity-60" />
+									</a>
+								))}
 						</div>
-					)}
-				</CardFooter>
+					</div>
+				)}
 			</div>
 		</div>
 	);
