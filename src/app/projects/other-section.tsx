@@ -2,10 +2,10 @@
 
 import type { FC } from "react";
 
-import { BlurFade } from "@/components/animated/BlurFade";
+import { Reveal } from "@/components/animated/Reveal";
 import { Input } from "@/components/ui/Input";
 import { PaginationControls } from "@/components/ui/Pagination";
-import { BLUR_FADE_DELAY } from "@/constants/ui";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { PROJECTS_PER_PAGE } from "@/constants/values";
 import { ProjectCard, type ProjectProps } from "@/containers/ProjectCard";
 import { usePagedSearch } from "@/hooks/usePagedSearch";
@@ -22,25 +22,22 @@ const OtherSection: FC<OtherSectionProps> = ({ projects }) => {
 	);
 
 	return (
-		<>
-			<BlurFade delay={BLUR_FADE_DELAY * 8} className="border-t border-border pt-8 mt-8 block">
-				<span className="section-label">[ Other ]</span>
-				<h2 className="font-bold text-3xl mb-8 tracking-tighter">Other Projects</h2>
-			</BlurFade>
+		<section className="pt-[clamp(4rem,9vw,7rem)]">
+			<SectionHead kicker="More" aside={`${projects.length}`} title="More *experiments.*" />
 
-			<BlurFade delay={BLUR_FADE_DELAY * 10} className="flex w-full items-center mb-8 gap-2">
+			<Reveal className="mt-[clamp(1.75rem,4vw,2.5rem)] mb-8 max-w-md">
 				<Input
 					type="text"
 					placeholder="Search projects..."
 					value={search}
 					onChange={onSearchChange}
 				/>
-			</BlurFade>
+			</Reveal>
 
-			<div className="grid grid-cols-1 gap-10 sm:grid-cols-2 mx-auto">
+			<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 mx-auto">
 				{paginated.length > 0 ? (
 					paginated.map((project, id) => (
-						<BlurFade key={project.title} delay={BLUR_FADE_DELAY * 12 + id * 0.05}>
+						<Reveal key={project.title} delay={(id % 3) * 0.06} className="h-full">
 							<ProjectCard
 								href={project.href}
 								title={project.title}
@@ -49,23 +46,24 @@ const OtherSection: FC<OtherSectionProps> = ({ projects }) => {
 								tags={project.tags}
 								links={project.links}
 							/>
-						</BlurFade>
+						</Reveal>
 					))
 				) : (
-					<BlurFade delay={BLUR_FADE_DELAY * 12} className="col-span-1 md:col-span-2">
-						<p className="text-muted-foreground text-center py-8">
-							No projects found matching your search criteria.
-						</p>
-					</BlurFade>
+					<p className="py-10 text-center text-muted-foreground md:col-span-2">
+						No projects found matching your search criteria.
+					</p>
 				)}
 			</div>
 
 			{totalPages > 1 && (
-				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
-				</BlurFade>
+				<PaginationControls
+					page={page}
+					totalPages={totalPages}
+					onPageChange={goToPage}
+					className="mt-8"
+				/>
 			)}
-		</>
+		</section>
 	);
 };
 

@@ -2,10 +2,10 @@
 
 import type { FC } from "react";
 
-import { BlurFade } from "@/components/animated/BlurFade";
+import { Reveal } from "@/components/animated/Reveal";
 import { Input } from "@/components/ui/Input";
 import { PaginationControls } from "@/components/ui/Pagination";
-import { BLUR_FADE_DELAY } from "@/constants/ui";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { PROJECTS_PER_PAGE } from "@/constants/values";
 import type { ProjectProps } from "@/containers/ProjectCard";
 import { TemplateCard } from "@/containers/TemplateCard";
@@ -23,48 +23,46 @@ const TemplatesSection: FC<TemplatesSectionProps> = ({ templates }) => {
 	);
 
 	return (
-		<>
-			<BlurFade delay={BLUR_FADE_DELAY * 8} className="border-t border-border pt-8 mt-8 block">
-				<span className="section-label">[ Templates ]</span>
-				<h2 className="font-bold text-3xl mb-8 tracking-tighter">Template Projects</h2>
-			</BlurFade>
+		<section className="pt-[clamp(4rem,9vw,7rem)]">
+			<SectionHead kicker="Templates" aside={`${templates.length}`} title="Start *here.*" />
 
-			<BlurFade delay={BLUR_FADE_DELAY * 10} className="flex w-full items-center mb-8 gap-2">
+			<Reveal className="mt-[clamp(1.75rem,4vw,2.5rem)] mb-8 max-w-md">
 				<Input
 					type="text"
 					placeholder="Search templates..."
 					value={search}
 					onChange={onSearchChange}
 				/>
-			</BlurFade>
+			</Reveal>
 
-			<div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 mx-auto">
+			<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 mx-auto">
 				{paginated.length > 0 ? (
 					paginated.map((project, id) => (
-						<BlurFade key={project.title} delay={BLUR_FADE_DELAY * 12 + id * 0.05}>
+						<Reveal key={project.title} delay={(id % 3) * 0.06} className="h-full">
 							<TemplateCard
 								href={project.href}
 								title={project.title}
 								description={project.description}
 								tags={project.tags}
 							/>
-						</BlurFade>
+						</Reveal>
 					))
 				) : (
-					<BlurFade delay={BLUR_FADE_DELAY * 12} className="col-span-1 md:col-span-2">
-						<p className="text-muted-foreground text-center py-8">
-							No templates found matching your search criteria.
-						</p>
-					</BlurFade>
+					<p className="py-10 text-center text-muted-foreground md:col-span-2">
+						No templates found matching your search criteria.
+					</p>
 				)}
 			</div>
 
 			{totalPages > 1 && (
-				<BlurFade delay={BLUR_FADE_DELAY * 14} className="pb-12 md:pb-0">
-					<PaginationControls page={page} totalPages={totalPages} onPageChange={goToPage} />
-				</BlurFade>
+				<PaginationControls
+					page={page}
+					totalPages={totalPages}
+					onPageChange={goToPage}
+					className="mt-8"
+				/>
 			)}
-		</>
+		</section>
 	);
 };
 
