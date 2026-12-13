@@ -1,32 +1,35 @@
 import Link from "next/link";
 import type { FC } from "react";
-import { Icons } from "@/components/icons/Icons";
+
+import { Arrow } from "@/components/icons/Arrow";
 
 const NotFound: FC = () => {
 	return (
-		<div className="min-h-[80vh] flex flex-col items-center justify-center text-center gap-0">
-			<span className="section-label">[ 404 ]</span>
+		<div className="page grid min-h-[70vh] place-items-center text-center">
+			<div>
+				<p className="label">Error 404</p>
 
-			<h1 className="text-8xl font-bold tracking-tighter mb-4">not found.</h1>
+				<h1 className="display mt-4 text-[clamp(5rem,22vw,16rem)] leading-[0.85] tracking-[-0.09em]">
+					lost
+					<span className="pxd" />
+				</h1>
 
-			<p className="text-sm text-muted-foreground font-mono mb-10 max-w-sm leading-relaxed">
-				the page you're looking for doesn't exist or has been moved.
-			</p>
+				<p className="mx-auto mt-6 mb-10 max-w-sm text-muted-foreground">
+					The page you're looking for doesn't exist, or it moved while nobody was watching.
+				</p>
 
-			<div className="flex flex-col items-center gap-3">
-				<Link
-					href="/"
-					className="inline-flex items-center gap-2 border border-border px-4 py-2 text-xs font-mono tracking-wide uppercase text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors duration-200"
-				>
-					{Icons.home()}
-					go home
+				<Link href="/" className="pill">
+					Take me home
+					<span className="disc">
+						<Arrow />
+					</span>
 				</Link>
 
-				<p className="text-[10px] font-mono text-muted-foreground/40 mt-6">
+				<p className="mt-12 text-sm text-muted-foreground/60">
 					psst —{" "}
 					<Link
 						href="/books"
-						className="underline underline-offset-2 decoration-border hover:text-muted-foreground hover:decoration-foreground/30 transition-colors duration-200"
+						className="underline decoration-border underline-offset-2 transition-colors hover:text-muted-foreground hover:decoration-foreground/30"
 					>
 						there's a hidden page
 					</Link>{" "}
