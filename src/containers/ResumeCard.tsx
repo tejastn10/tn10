@@ -61,42 +61,40 @@ const ResumeCard: FC<ResumeCardProps> = ({
 			className="block"
 			onClick={handleClick}
 		>
-			<Card className="px-2 py-5 sm:p-5 group border-0">
+			<Card className="group rounded-card p-5 transition-colors duration-300 hover:border-foreground sm:p-7">
 				{/* Header: logo + company info + period */}
 				<div className="flex items-start gap-4">
-					<Avatar className="border border-border size-11 shrink-0">
+					<Avatar className="size-12 shrink-0 rounded-xl border border-border bg-background">
 						<AvatarImage src={logoUrl} alt={altText} className="object-contain" />
 						<AvatarFallback className="text-xs font-mono">{altText[0]}</AvatarFallback>
 					</Avatar>
 
 					<div className="flex-1 min-w-0">
 						<div className="flex items-start justify-between gap-2 flex-wrap">
-							<h3
-								className={cx("font-bold text-sm leading-tight inline-flex items-center gap-1.5")}
-							>
+							<h3 className="inline-flex items-center gap-2 font-display text-[clamp(1.6rem,3.4vw,2.4rem)] leading-none font-extrabold tracking-[-0.06em]">
 								{company}
 								<Icons.chevron
 									className={cx(
-										"size-3.5 opacity-0 transition-all duration-300 ease-out group-hover:opacity-100",
+										"size-4 opacity-40 transition-all duration-300 ease-out group-hover:opacity-100",
 										isExpanded ? "rotate-90" : "rotate-0"
 									)}
 								/>
 							</h3>
 							{/* Departure-board chips: start → end, then how long */}
-							<span className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] tabular-nums text-muted-foreground">
-								<span className="border border-border bg-muted px-1.5 py-0.5 text-foreground">
+							<span className="label flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 tabular-nums">
+								<span className="rounded-full border border-border bg-background px-2.5 py-1 whitespace-nowrap text-foreground">
 									{start}
 								</span>
 								→
-								<span className="border border-border bg-muted px-1.5 py-0.5 text-foreground">
+								<span className="rounded-full border border-border bg-background px-2.5 py-1 whitespace-nowrap text-foreground">
 									{end}
 								</span>
-								{duration && <span className="pl-1">{duration}</span>}
+								{duration && <span className="pl-1 whitespace-nowrap">{duration}</span>}
 							</span>
 						</div>
 
 						{location && (
-							<p className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground mt-1">
+							<p className="label mt-2 inline-flex items-center gap-1.5 normal-case tracking-[0.02em]">
 								{Icons.location()}
 								{location}
 							</p>
@@ -120,7 +118,7 @@ const ResumeCard: FC<ResumeCardProps> = ({
 					>
 						<div className="mt-5 flex gap-4 pl-[21px] sm:pl-0">
 							{/* Spacer matching the avatar column; dropped on phones so roles get the width */}
-							<div className="hidden size-11 shrink-0 sm:block" />
+							<div className="hidden size-12 shrink-0 sm:block" />
 							<div className="flex-1 border-l border-border pl-4">
 								{roles.map((role, index) => (
 									<BlurFade key={role.title} delay={BLUR_FADE_DELAY * 15 + index * 0.05}>
