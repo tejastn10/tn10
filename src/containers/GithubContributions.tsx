@@ -139,7 +139,7 @@ type ActivityFrameProps = {
 // ? Its own look (not the project cards' terminal): a git branch glyph, a repo-style
 // ? breadcrumb, and the weekly pulse above the skyline
 const ActivityFrame: FC<ActivityFrameProps> = ({ year, pulse, children }) => (
-	<div className="group relative border border-border bg-card transition-colors duration-300 hover:border-foreground/40">
+	<div className="group relative overflow-hidden rounded-card border border-border bg-card transition-colors duration-300 hover:border-foreground/40">
 		<div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
 			<BranchGlyph />
 			<span className="flex min-w-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
@@ -173,7 +173,7 @@ const ActivityFrame: FC<ActivityFrameProps> = ({ year, pulse, children }) => (
 );
 
 const GitHubContributions: FC = () => {
-	const { theme } = useTheme();
+	const { resolvedTheme: theme } = useTheme();
 	const year = getCurrentYear();
 	const [mounted, setMounted] = useState(false);
 	const [data, setData] = useState<ContributionData | null>(null);
@@ -336,7 +336,7 @@ const GitHubContributions: FC = () => {
 
 				{tooltip && (
 					<div
-						className="absolute z-10 pointer-events-none border border-border bg-card px-2.5 py-1.5 font-mono text-xs whitespace-nowrap"
+						className="absolute z-10 pointer-events-none rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs whitespace-nowrap shadow-lg"
 						style={{ left: tooltip.x + TOOLTIP_OFFSET_X, top: tooltip.y - TOOLTIP_OFFSET_Y }}
 					>
 						<p className="font-semibold text-foreground">
@@ -366,13 +366,15 @@ const GitHubContributions: FC = () => {
 			</div>
 
 			{/* Stats strip: 1px dividers, like the bento grid */}
-			<dl className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+			<dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
 				{statCells.map(({ label, value, note }) => (
 					<div key={label} className="bg-card px-4 py-3">
 						<dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
 							{label}
 						</dt>
-						<dd className="mt-1 text-xl font-bold tracking-tight">{value}</dd>
+						<dd className="mt-1 font-display text-2xl font-extrabold tracking-[-0.05em]">
+							{value}
+						</dd>
 						{note && (
 							<dd className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
 								{note}

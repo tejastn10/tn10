@@ -78,10 +78,4 @@ const getContributionStats = (
 	};
 };
 
-export {
-	applyRelativeLevels,
-	type ContributionStats,
-	fetchContributions,
-	getContributionStats,
-	groupIntoWeeks,
-};
+export { applyRelativeLevels, fetchContributions, getContributionStats, groupIntoWeeks };
