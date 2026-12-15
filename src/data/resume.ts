@@ -12,7 +12,6 @@ export const DATA = {
 
 	description:
 		"Software Engineer with a knack for creating and constantly learning. Obsessed with tech, design systems, and that new framework smell.",
-	avatarUrl: "/profile.jpeg",
 
 	about: {
 		content: [
