@@ -5,47 +5,35 @@ import { GoContainer } from "react-icons/go";
 import { PiTreeStructure, PiWarehouse } from "react-icons/pi";
 import {
 	RiArticleLine,
-	RiBook2Line,
 	RiBriefcase4Line,
 	RiDatabase2Line,
 	RiMapPin3Line,
-	RiMoreLine,
 	RiRotateLockLine,
 	RiStickyNoteLine,
-	RiTimer2Line,
 	RiTwitterXLine,
 } from "react-icons/ri";
 import {
 	RxCalendar,
-	RxChatBubble,
 	RxCheck,
 	RxChevronRight,
 	RxCode,
 	RxCodesandboxLogo,
-	RxCopy,
-	RxEnvelopeClosed,
-	RxFile,
 	RxGear,
 	RxGithubLogo,
 	RxGlobe,
-	RxHome,
 	RxLayers,
 	RxLink2,
 	RxLinkedinLogo,
-	RxMoon,
 	RxReader,
-	RxSun,
 } from "react-icons/rx";
 import {
 	SiAndroid,
 	SiAngular,
-	SiAnsible,
 	SiApple,
 	SiAuth0,
 	SiBurpsuite,
 	SiCapacitor,
 	SiChai,
-	SiChocolatey,
 	SiCircleci,
 	SiCivicrm,
 	SiClickhouse,
@@ -53,7 +41,6 @@ import {
 	SiCypress,
 	SiDart,
 	SiDatadog,
-	SiDebian,
 	SiDjango,
 	SiDocker,
 	SiElectron,
@@ -72,7 +59,6 @@ import {
 	SiGooglebigquery,
 	SiGooglecloud,
 	SiGraphql,
-	SiHomebrew,
 	SiJavascript,
 	SiJest,
 	SiJsonwebtokens,
@@ -87,9 +73,7 @@ import {
 	SiNodedotjs,
 	SiNpm,
 	SiOkta,
-	SiOpencollective,
 	SiPostgresql,
-	SiPypi,
 	SiPython,
 	SiReact,
 	SiRedis,
@@ -117,7 +101,7 @@ import { VscAzure } from "react-icons/vsc";
 
 import type { TECH } from "@/constants/data";
 
-export type IconProps = React.SVGProps<SVGSVGElement>;
+type IconProps = React.SVGProps<SVGSVGElement>;
 
 // ? Orca (stablyai) has no icon in react-icons: a one-colour take on its swoosh-and-fin mark
 const OrcaMark = (props?: IconProps) => (
@@ -138,10 +122,6 @@ const OrcaMark = (props?: IconProps) => (
 
 const Icons = {
 	// * UI Elements
-	sun: (props?: IconProps) => <RxSun {...props} />,
-	moon: (props?: IconProps) => <RxMoon {...props} />,
-	file: (props?: IconProps) => <RxFile {...props} />,
-	copy: (props?: IconProps) => <RxCopy {...props} />,
 	link: (props?: IconProps) => <RxLink2 {...props} />,
 	check: (props?: IconProps) => <RxCheck {...props} />,
 	template: (props?: IconProps) => <SiFig {...props} />,
@@ -149,24 +129,18 @@ const Icons = {
 	note: (props?: IconProps) => <RiStickyNoteLine {...props} />,
 	paper: (props?: IconProps) => <RiArticleLine {...props} />,
 	calendar: (props?: IconProps) => <RxCalendar {...props} />,
-	duration: (props?: IconProps) => <RiTimer2Line {...props} />,
 	chevron: (props?: IconProps) => <RxChevronRight {...props} />,
 	location: (props?: IconProps) => <RiMapPin3Line {...props} />,
-	more: (props?: IconProps) => <RiMoreLine {...props} />,
-	book: (props?: IconProps) => <RiBook2Line {...props} />,
 
 	// * Navbar
-	home: (props?: IconProps) => <RxHome {...props} />,
 	blog: (props?: IconProps) => <RxLayers {...props} />,
 	work: (props?: IconProps) => <RiBriefcase4Line {...props} />,
 	github: (props?: IconProps) => <RxGithubLogo {...props} />,
 	X: (props?: IconProps) => <RiTwitterXLine {...props} />,
-	email: (props?: IconProps) => <RxEnvelopeClosed {...props} />,
 	linkedin: (props?: IconProps) => <RxLinkedinLogo {...props} />,
 
 	// * Home Page
 	projects: (props?: IconProps) => <RxCodesandboxLogo {...props} />,
-	contact: (props?: IconProps) => <RxChatBubble {...props} />,
 
 	// * Languages
 	javascript: (props?: IconProps) => <SiJavascript {...props} />,
@@ -231,7 +205,6 @@ const Icons = {
 	docker: (props?: IconProps) => <SiDocker {...props} />,
 	kubernetes: (props?: IconProps) => <SiKubernetes {...props} />,
 	terraform: (props?: IconProps) => <SiTerraform {...props} />,
-	ansible: (props?: IconProps) => <SiAnsible {...props} />,
 	cloudflare: (props?: IconProps) => <SiCloudflare {...props} />,
 	nginx: (props?: IconProps) => <SiNginx {...props} />,
 	network: (props?: IconProps) => <RxGlobe {...props} />,
@@ -245,7 +218,6 @@ const Icons = {
 
 	// * Broader Concepts
 	architecture: (props?: IconProps) => <RxLayers {...props} />,
-	systemdesign: (props?: IconProps) => <SiOpencollective {...props} />,
 
 	// * Mobile Development
 	reactnative: (props?: IconProps) => <SiReact {...props} />,
@@ -268,11 +240,6 @@ const Icons = {
 	// * Package Managers
 	npm: (props?: IconProps) => <SiNpm {...props} />,
 	yarn: (props?: IconProps) => <SiYarn {...props} />,
-	pip: (props?: IconProps) => <SiPypi {...props} />,
-	goget: (props?: IconProps) => <SiGo {...props} />,
-	apt: (props?: IconProps) => <SiDebian {...props} />,
-	homebrew: (props?: IconProps) => <SiHomebrew {...props} />,
-	chocolatey: (props?: IconProps) => <SiChocolatey {...props} />,
 
 	// * Version Control
 	git: (props?: IconProps) => <SiGit {...props} />,

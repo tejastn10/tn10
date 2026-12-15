@@ -61,14 +61,4 @@ const getBooks = async (): Promise<Book[]> => {
 	return filteredBooks;
 };
 
-export {
-	type AllBooks,
-	// ? Types
-	type Book,
-	type BookMetadata,
-	getAllBooks,
-	getBook,
-	getBooks,
-	getMDXFiles,
-	markdownToHTML,
-};
+export { getBook, getBooks };

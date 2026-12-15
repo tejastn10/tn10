@@ -146,13 +146,4 @@ const getBlogPosts = cache(async (): Promise<Post[]> => {
 		.map((post) => (/^\d+$/.test(post.slug) ? { ...post, coverIndex: Number(post.slug) } : post));
 });
 
-export {
-	getBlogPosts,
-	getMDXFiles,
-	getPost,
-	type MarkdownToHTML,
-	markdownToHTML,
-	// ? Types
-	type Post,
-	type PostMetadata,
-};
+export { getBlogPosts, getMDXFiles, getPost, markdownToHTML, type Post };
