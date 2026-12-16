@@ -30,7 +30,7 @@ import { formatDate } from "@/utils/date";
 const PAPER = "#f3efe8";
 const INK = "#23231f";
 const CARD = "#e8e3d9";
-const MUTE = "#77746e";
+const MUTE = "#5f5d58";
 
 const SANS = "Geist";
 const MONO = "Geist Mono";

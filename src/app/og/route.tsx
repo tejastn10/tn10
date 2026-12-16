@@ -5,7 +5,7 @@ import { DATA } from "@/data/resume";
 
 const INK = "#22221f";
 const PAPER = "#f2eee7";
-const MUTE = "#77746e";
+const MUTE = "#5f5d58";
 
 // ? Emoji would be fetched from a CDN at render time; titles read fine without them
 const stripEmoji = (text: string): string =>
