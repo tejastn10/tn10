@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { type CSSProperties, useId, useState } from "react";
 
 import { EmojiText } from "@/components/ui/EmojiText";
 import type { TocEntry } from "@/utils/rehype";
@@ -39,8 +39,12 @@ const TableOfContents = ({ entries }: TableOfContentsProps) => {
 				<div>
 					<nav aria-label="Table of contents" className="px-5 pb-5">
 						<ol className="grid gap-2 border-l border-border">
-							{entries.map((entry) => (
-								<li key={entry.id} className={cx("-ml-px", entry.depth === 3 && "pl-4")}>
+							{entries.map((entry, index) => (
+								<li
+									key={entry.id}
+									className={cx("-ml-px", entry.depth === 3 && "pl-4")}
+									style={{ "--i": index } as CSSProperties}
+								>
 									<a
 										href={`#${entry.id}`}
 										className="block border-l border-transparent pl-4 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
