@@ -541,6 +541,32 @@
 		}
 	}
 
+	/* Contents accordion: the panel eases open and shut (0fr → 1fr animates in every browser) */
+	.toc-panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 0.45s var(--ease-out-expo),
+			opacity 0.3s var(--ease-out-expo);
+	}
+
+	.toc-panel[data-open="true"] {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+	.toc-panel > * {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.toc-panel {
+			transition: none;
+		}
+	}
+
 	/* Text link: underline with ↗ that nudges */
 	.tl {
 		display: inline-flex;

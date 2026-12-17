@@ -27,25 +27,32 @@ const TableOfContents = ({ entries }: TableOfContentsProps) => {
 				<span>Contents · {entries.length}</span>
 				<span
 					aria-hidden="true"
-					className={cx("text-base transition-transform duration-300", open && "rotate-45")}
+					className={cx(
+						"text-base transition-transform duration-[450ms] ease-[var(--ease-out-expo)]",
+						open && "rotate-45"
+					)}
 				>
 					+
 				</span>
 			</button>
-			<nav id={panelId} hidden={!open} aria-label="Table of contents" className="px-5 pb-5">
-				<ol className="grid gap-2 border-l border-border">
-					{entries.map((entry) => (
-						<li key={entry.id} className={cx("-ml-px", entry.depth === 3 && "pl-4")}>
-							<a
-								href={`#${entry.id}`}
-								className="block border-l border-transparent pl-4 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-							>
-								<EmojiText text={entry.text} />
-							</a>
-						</li>
-					))}
-				</ol>
-			</nav>
+			<div id={panelId} className="toc-panel" data-open={open} inert={!open}>
+				<div>
+					<nav aria-label="Table of contents" className="px-5 pb-5">
+						<ol className="grid gap-2 border-l border-border">
+							{entries.map((entry) => (
+								<li key={entry.id} className={cx("-ml-px", entry.depth === 3 && "pl-4")}>
+									<a
+										href={`#${entry.id}`}
+										className="block border-l border-transparent pl-4 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+									>
+										<EmojiText text={entry.text} />
+									</a>
+								</li>
+							))}
+						</ol>
+					</nav>
+				</div>
+			</div>
 		</div>
 	);
 };
