@@ -21,7 +21,7 @@ export const DATA = {
 			},
 			{
 				text: "HaBuild",
-				url: "https://www.habuild.in",
+				url: "https://habuild.in",
 				isLink: true,
 			},
 			{
@@ -116,7 +116,7 @@ export const DATA = {
 		},
 		{
 			company: "Rocketium",
-			href: "https://rocketium.com",
+			href: "https://rocketium.ai",
 			location: "Bangalore, India",
 			logoUrl: "/rocketium.png",
 			start: "May 2021",
@@ -699,11 +699,6 @@ export const DATA = {
 					href: "https://hub.docker.com/r/tejastn10/argus",
 					icon: Icons.docker(),
 				},
-				{
-					type: "Registry",
-					href: "https://github.com/tejastn10/argus/pkgs/container/argus",
-					icon: Icons.container(),
-				},
 			],
 		},
 		{
@@ -723,7 +718,7 @@ export const DATA = {
 				},
 				{
 					type: "Website",
-					href: "https://tn10-ten.vercel.app",
+					href: "https://www.tejastn10.com",
 					icon: Icons.link(),
 				},
 			],
