@@ -36,7 +36,7 @@ const ShortLink: FC = () => (
 			/s2
 		</b>
 		<p className="label flex justify-between">
-			<span>301 → github.com/rivetron/…</span>
+			<span>301 → rivetron.dev</span>
 			<span>2.4k</span>
 		</p>
 		<div className="mt-5 flex h-[clamp(2.25rem,5vw,4rem)] items-end gap-1">

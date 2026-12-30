@@ -18,6 +18,7 @@ const SITEMAP = [
 	{ label: "Projects", href: "/projects" },
 	{ label: "Blog", href: "/blog" },
 	{ label: "Workbench", href: DATA.workbench.site },
+	{ label: DATA.rivetron.name, href: DATA.rivetron.site },
 ];
 
 // ? The contact band closes every page: inverted ground, one big line, the address, then the brand

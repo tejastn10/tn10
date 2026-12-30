@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 
 import { Reveal } from "@/components/animated/Reveal";
+import { Arrow } from "@/components/icons/Arrow";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { PROJECT_SLICE_NUMBER } from "@/constants/values";
 import { ProjectTile } from "@/containers/ProjectTile";
@@ -57,6 +58,23 @@ const ProjectsPage = (): JSX.Element => {
 					</Reveal>
 				))}
 			</div>
+
+			<Reveal className="mt-[clamp(2.5rem,5vw,4rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-card border border-border bg-card p-[clamp(1.25rem,2.6vw,1.75rem)]">
+				<p className="max-w-[52ch] text-muted-foreground">
+					Slate, Tether and Cortex have moved out and live at {DATA.rivetron.name} now, with a site
+					of their own. Stuck on one of them? Drop the team a line.
+				</p>
+				<div className="flex flex-wrap gap-2">
+					<a href={DATA.rivetron.site} target="_blank" rel="noopener noreferrer" className="chip">
+						{new URL(DATA.rivetron.site).host}
+						<Arrow className="size-3 opacity-60" />
+					</a>
+					<a href={`mailto:${DATA.rivetron.email}`} className="chip">
+						{DATA.rivetron.email}
+						<Arrow className="size-3 opacity-60" />
+					</a>
+				</div>
+			</Reveal>
 
 			<OtherSection projects={allOtherProjects} />
 

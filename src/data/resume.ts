@@ -769,6 +769,13 @@ export const DATA = {
 		},
 	],
 
+	// The home of Slate, Tether and Cortex, with its own site and support inbox
+	rivetron: {
+		name: "Rivetron",
+		site: "https://rivetron.dev",
+		email: "team@rivetron.dev",
+	},
+
 	workbench: {
 		title: "Workbench",
 		tagline:
