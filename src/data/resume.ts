@@ -11,21 +11,30 @@ export const DATA = {
 	locationLink: "https://www.google.com/maps/place/bengaluru",
 
 	description:
-		"Software Engineer with a knack for creating and constantly learning. Obsessed with tech, design systems, and that new framework smell.",
+		"Software engineer who likes building things and is always learning something new. Fond of backends, design systems, and that new framework smell.",
 
 	about: {
 		content: [
 			{
-				text: "I began my software engineering journey in 2021 and am currently a Technical Lead at ",
+				text: "I've been writing software for a living since 2021. These days I'm a Technical Lead at ",
 				isLink: false,
 			},
 			{
-				text: "HaBuild",
+				text: "Habuild",
 				url: "https://habuild.in",
 				isLink: true,
 			},
 			{
-				text: " where I'm helping shape product and engineering decisions. You might also find me at ",
+				text: ", where most of my time goes into backends, databases and asking “so, what changed?” After hours I build open-source tools at ",
+				isLink: false,
+			},
+			{
+				text: "Rivetron",
+				url: "https://rivetron.dev",
+				isLink: true,
+			},
+			{
+				text: ". You might also find me at ",
 				isLink: false,
 			},
 			{
@@ -43,7 +52,7 @@ export const DATA = {
 				isLink: true,
 			},
 			{
-				text: " meetups, continuing to level up my Python, AI, and other skills while meeting fellow developers.",
+				text: " meetups, learning from people who know more than I do.",
 				isLink: false,
 			},
 		],
@@ -227,7 +236,7 @@ export const DATA = {
 			featured: true,
 			isTemplate: false,
 			description:
-				"A powerful command-line presentation tool that lets you create, manage, and deliver presentations directly from your terminal",
+				"Presentations straight from your terminal, written in Markdown. No slide software was opened.",
 			technologies: ["Go", "Cobra", "CLI", "Presentations"],
 			links: [
 				{
@@ -244,7 +253,7 @@ export const DATA = {
 			featured: true,
 			isTemplate: false,
 			description:
-				"A production-ready short URL service demonstrating clean architecture and industry best practices.",
+				"A short link service in Go. It turns very long URLs into ones you might actually remember.",
 			technologies: ["Go", "Gin", "Github Actions", "Short-Link"],
 			links: [
 				{
@@ -261,7 +270,7 @@ export const DATA = {
 			featured: true,
 			isTemplate: false,
 			description:
-				"A comprehensive, multi-technique subdomain reconnaissance engine built for modern security operations",
+				"Finds the subdomains a domain forgot to mention, by combining several discovery techniques in one scan.",
 			technologies: ["Go", "Cobra", "Github Actions", "Sub-domains"],
 			links: [
 				{
@@ -283,7 +292,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"An interactive Git explainer that teaches Git from your first commit to its object model through animated, step-through diagrams — with a live badge tracking the current stable Git release.",
+				"Git explained with step-through diagrams, from your first commit to the object model. For anyone who has ever just re-cloned the repo.",
 			technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Framer Motion", "MDX"],
 			links: [
 				{
@@ -305,7 +314,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A sleek Next.js starter template for building performance-focused frontend apps. Dash measures internet speed (download, upload, latency) with a clean, minimal UI.",
+				"A small web app that tells you how fast your internet really is: download, upload and latency.",
 			technologies: [
 				"Next.js",
 				"React",
@@ -336,7 +345,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: true,
 			description:
-				"A scalable NestJS starter template with LGTM stack (Loki, Grafana, Tempo, Mimir) integration for full observability. Comes preconfigured with BiomeJS Husky, and Commitlint to ensure clean code and seamless developer experience.",
+				"A NestJS starter template with the LGTM stack (Loki, Grafana, Tempo, Mimir) wired in for observability. BiomeJS, Husky and Commitlint are already set up.",
 			technologies: [
 				"NestJS",
 				"TypeScript",
@@ -366,7 +375,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A minimalist PDF utility that allows you to remove or add password protection to PDF files. Built using Python and FastAPI with a clean React frontend. Ideal for quick, secure, client-side PDF operations without file storage.",
+				"Adds or removes passwords on PDF files, without storing them. FastAPI on the backend, React on the front.",
 			technologies: ["Python", "FastAPI", "React", "AntD", "Vite"],
 			links: [
 				{
@@ -383,7 +392,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A modern, Electron-based network packet analyzer with a sleek UI, built using TypeScript and React. Designed as a Wireshark alternative for real-time packet inspection and analysis.",
+				"A desktop network packet analyzer for inspecting packets in real time, along the lines of Wireshark. Built with Electron, TypeScript and React.",
 			technologies: ["Electron", "TypeScript", "React", "tcpdump", "Ant Design", "Vite"],
 			links: [
 				{
@@ -405,7 +414,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A utility package providing event handler functions like debounce and throttle for efficient function execution. Built with TypeScript and optimized for React projects.",
+				"Debounce, throttle and friends for React, for functions that get called a little too often.",
 			technologies: ["React", "TypeScript", "Vite", "BiomeJS", "Vitest"],
 			links: [
 				{
@@ -432,7 +441,7 @@ export const DATA = {
 			featured: true,
 			isTemplate: false,
 			description:
-				"Streamlined middleware for enhanced Lambda logging and error handling with automatic context capture for better traceability.",
+				"Middleware that adds logging, error handling and context to AWS Lambda, so a failure leaves you more than a shrug.",
 			technologies: ["NodeJS", "AWS Lambda", "TypeScript", "CloudWatch"],
 			links: [
 				{
@@ -459,7 +468,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A lightweight Git clone in Go that explores versioning, file diffs, and object storage to understand distributed version control systems.",
+				"A small Git clone in Go, because rebuilding Git is a good way to find out how little you knew about it.",
 			technologies: ["Go", "Cobra", "Github Actions"],
 			links: [
 				{
@@ -481,7 +490,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: true,
 			description:
-				"Modern Electron template with React and TypeScript, featuring Vite for fast development and pre-configured tools like BiomeJS and Husky.",
+				"An Electron template with React, TypeScript and Vite. BiomeJS and Husky are already set up.",
 			technologies: ["Electron", "React", "TypeScript", "Vite", "BiomeJS", "Husky", "Commitlint"],
 			links: [
 				{
@@ -498,7 +507,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"An elegant Next.js application for generating, customizing, and sharing beautiful code snippets with support for multiple languages, themes, and export options.",
+				"A Next.js app for making code snippets look nice enough to share, with languages, themes and export options.",
 			technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Framer Motion"],
 			links: [
 				{
@@ -519,8 +528,7 @@ export const DATA = {
 			purpose: "Notifications",
 			featured: false,
 			isTemplate: false,
-			description:
-				"A NestJS messaging module for Slack and Discord notifications, built with a focus on simplicity and ease of use.",
+			description: "A NestJS module for sending notifications to Slack and Discord.",
 			technologies: ["NestJS", "TypeScript", "Slack API", "Discord API"],
 			links: [
 				{
@@ -547,7 +555,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"CLI tool to seamlessly update the first commit message in a Git repository without manual intervention.",
+				"A command-line tool that updates a repository's first commit message, for when “initial commit” wasn't your best work.",
 			technologies: ["Go", "Cobra", "Github Actions"],
 			links: [
 				{
@@ -569,7 +577,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A Next.js project that recreates the iconic Matrix digital rain effect using the Canvas API. It delivers a smooth, visually striking animation optimized for performance.",
+				"The Matrix digital rain, recreated with Next.js and the Canvas API. No red pill needed.",
 			technologies: ["NextJS", "React", "TypeScript", "Canvas", "TailwindCSS", "Vercel"],
 			links: [
 				{
@@ -591,7 +599,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"A sleek and interactive return calculator that visualizes investment growth over time using an Area Chart with Indian currency formatting.",
+				"A return calculator that charts investment growth over time, with Indian currency formatting.",
 			technologies: ["NextJS", "React", "TypeScript", "Recharts", "TailwindCSS", "Vercel"],
 			links: [
 				{
@@ -613,7 +621,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: true,
 			description:
-				"A Next.js template with custom BiomeJS rules for consistent code quality. It includes Tailwind CSS, Husky, and Commitlint for a seamless developer experience.",
+				"A Next.js template with Tailwind CSS, custom BiomeJS rules, Husky and Commitlint.",
 			technologies: ["NextJS", "TypeScript", "Tailwindcss", "BiomeJS", "Husky", "Commitlint"],
 			links: [
 				{
@@ -630,7 +638,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: true,
 			description:
-				"A minimal and scalable NestJS starter template with BiomeJS Husky, and Commitlint preconfigured for clean and efficient backend development.",
+				"A minimal NestJS starter template with BiomeJS, Husky and Commitlint already set up.",
 			technologies: ["NestJS", "TypeScript", "Docker", "Fastify", "BiomeJS", "Husky", "Commitlint"],
 			links: [
 				{
@@ -647,7 +655,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"An AI-driven X bot that delivers daily personalized motivational messages to different audiences. It ensures a dose of positivity and inspiration every day!",
+				"An X bot that posts a daily dose of motivation, whether or not you've had your coffee.",
 			technologies: ["Python", "Tweepy", "Hugging Face", "GPT-2", "Poetry"],
 			links: [
 				{
@@ -663,8 +671,7 @@ export const DATA = {
 			purpose: "File Management",
 			featured: false,
 			isTemplate: false,
-			description:
-				"Fast and lightweight Go-based CLI tool to detect and manage duplicate files effortlessly.",
+			description: "A command-line tool in Go that finds the duplicate files you forgot you had.",
 			technologies: ["Go", "Cobra", "Github Actions"],
 			links: [
 				{
@@ -686,7 +693,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: false,
 			description:
-				"An uptime monitoring service built with Go, containerized with Docker for ease of use. The Docker image is published on Docker Hub, making it accessible and ready for deployment.",
+				"An uptime monitor written in Go. It watches your services so you don't have to. The image is on Docker Hub.",
 			technologies: ["Go", "Github Actions", "Docker"],
 			links: [
 				{
@@ -707,8 +714,7 @@ export const DATA = {
 			purpose: "Portfolio",
 			featured: false,
 			isTemplate: false,
-			description:
-				"A personal portfolio built with Next.js and shadcn, designed to showcase projects and achievements with a sleek, developer-friendly design.",
+			description: "This site. You're already here.",
 			technologies: ["NextJS", "TypeScript", "shadcn", "TailwindCSS", "Vercel"],
 			links: [
 				{
@@ -730,7 +736,7 @@ export const DATA = {
 			featured: false,
 			isTemplate: true,
 			description:
-				"A starter template built with Turborepo, NestJS, React, and ViteJS for quickly launching projects. It's flexible enough to add what you need, but expect it to be a work in progress!",
+				"A Turborepo starter with NestJS, React and ViteJS. Still a work in progress, like most of us.",
 			technologies: [
 				"Turborepo",
 				"NodeJs",
@@ -756,8 +762,7 @@ export const DATA = {
 			purpose: "React Starter",
 			featured: false,
 			isTemplate: true,
-			description:
-				"A lightweight front-end starter template with Vite, React, BiomeJS and Commitlint, ready for quick and clean project setups.",
+			description: "A small front-end starter template with Vite, React, BiomeJS and Commitlint.",
 			technologies: ["TypeScript", "React", "ViteJS", "BiomeJS", "Husky", "Commitlint"],
 			links: [
 				{
@@ -779,7 +784,7 @@ export const DATA = {
 	workbench: {
 		title: "Workbench",
 		tagline:
-			"A personal collection of agent skills, instructions, and MCP configuration for coding agents — reused across Claude Code, VS Code agents, and Codex so every agent pulls from the same conventions.",
+			"My own collection of agent skills, instructions and MCP configuration, shared across Claude Code, VS Code agents and Codex so they all follow the same conventions.",
 		href: "https://github.com/tejastn10/workbench",
 		site: "https://www.workbench.tejastn10.com",
 		// Agents that load the workbench, drawn as the patch-bay jacks

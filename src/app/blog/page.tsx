@@ -16,7 +16,7 @@ const NOTES_PREVIEW_COUNT = 2;
 export const metadata = {
 	title: "Blog",
 	description:
-		"Welcome to my blog! Here, you will find my thoughts on software development, life, and anything else that comes to mind.",
+		"Notes on databases, runtimes, queues and other things I'm learning as a software engineer.",
 };
 
 const BlogPage = async (): Promise<JSX.Element> => {

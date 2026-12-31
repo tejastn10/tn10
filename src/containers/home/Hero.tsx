@@ -102,7 +102,8 @@ const Hero: FC = () => {
 					</motion.span>
 				</a>
 				<p className="max-w-[34ch] text-muted-foreground md:justify-self-end md:text-right">
-					I write about databases, runtimes and outages, usually right after fixing one.
+					I write about databases, runtimes and outages, mostly so I don't have to learn it all
+					twice.
 				</p>
 			</motion.div>
 		</section>

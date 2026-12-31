@@ -48,7 +48,7 @@ const Home: FC = () => {
 				<SectionHead
 					kicker="01 / About"
 					aside="Backends"
-					title="Backends that *stay up.*"
+					title="Backends that *mostly behave.*"
 					size="huge"
 				/>
 

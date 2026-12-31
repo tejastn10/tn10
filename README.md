@@ -12,7 +12,7 @@
 [![Vercel Deployment](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
 ![License](https://img.shields.io/badge/License-MIT-yellow?logo=open-source-initiative&logoColor=white)
 
-**tn10** is my portfolio, blog and reading shelf, built with Next.js. It showcases projects, work and writing in a monochrome, paper-and-pixel editorial style.
+**tn10** is my portfolio, blog and reading shelf, built with Next.js. It holds my projects, work and writing in a monochrome, paper-and-pixel editorial style.
 
 ---
 

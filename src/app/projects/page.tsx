@@ -11,7 +11,7 @@ import { TemplatesSection } from "./templates-section";
 
 export const metadata = {
 	title: "Projects",
-	description: "Here are most of the projects I have worked on and proud of.",
+	description: "CLIs, services and templates, most of them built to fix my own annoyances.",
 };
 
 const ProjectsPage = (): JSX.Element => {

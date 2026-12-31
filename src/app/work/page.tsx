@@ -12,7 +12,7 @@ import { cx } from "@/utils/tailwind";
 export const metadata = {
 	title: "Work",
 	description:
-		"A journey through code, coffee, and countless commits. Here's where pixels meet purpose, and where I've spent my days building digital experiences that (hopefully) don't break when you need them most.",
+		"A journey through code, coffee, and countless commits. Here's where pixels meet purpose, and where I've spent my days building things that (hopefully) don't break when you need them most.",
 };
 
 const Work: FC = () => {
@@ -82,8 +82,7 @@ const Work: FC = () => {
 				<SectionHead kicker="Résumé" aside="PDF" title="The whole *picture.*" />
 				<Reveal>
 					<p className="mt-6 max-w-[52ch] text-muted-foreground">
-						Everything in one place: roles, impact, and the stack behind it. Download the PDF or
-						open it in your browser.
+						This page, minus the scrolling. Download the PDF or open it in your browser.
 					</p>
 					<div className="mt-7 flex flex-wrap gap-3">
 						<a href="/resume.pdf" download="Tejas Nikhar - Resume.pdf" className="pill">
